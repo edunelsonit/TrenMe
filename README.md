@@ -98,6 +98,10 @@ Deploy approved simulations to staff and partner schools, reduce avoidable data-
 - Data: offline-capable local storage with optional cloud synchronization.
 - Deployment: web app, with an installable or progressive-web-app experience where appropriate.
 
+## Project structure
+
+The current WAEC CASS prototype lives in `backend/` and `frontend/`. For the planned multi-module product, see [the recommended project structure](docs/project-structure.md), including module boundaries and a staged migration path.
+
 ## Recommended pilot
 
 Start with one high-value workflow: WAEC CASS entry and correction.
