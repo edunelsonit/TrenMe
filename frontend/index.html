@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#116149" />
+    <title>TrenMe - WAEC CASS Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">T</div>
+          <div>
+            <strong>TrenMe</strong>
+            <span>WAEC CASS Practice</span>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Practice modules">
+          <button class="nav-item active" data-view="practice">
+            <span class="nav-icon">◎</span>
+            <span>Practice</span>
+          </button>
+          <button class="nav-item" data-view="students">
+            <span class="nav-icon">♙</span>
+            <span>Students</span>
+            <span class="count">3</span>
+          </button>
+          <button class="nav-item" data-view="subjects">
+            <span class="nav-icon">▦</span>
+            <span>Subjects</span>
+          </button>
+          <button class="nav-item" data-view="reports">
+            <span class="nav-icon">▥</span>
+            <span>Reports</span>
+          </button>
+        </nav>
+
+        <div class="session-card">
+          <span class="status-dot"></span>
+          <div>
+            <small>Practice session</small>
+            <strong>2025 / 2026</strong>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span>Training</span>
+            <b>/</b>
+            <strong>WAEC CASS</strong>
+          </div>
+          <div class="top-actions">
+            <span class="offline-badge">● Offline ready</span>
+            <button id="voiceToggle" class="icon-button" title="Listen to instructions" aria-label="Listen to instructions">◉</button>
+            <button id="assistantToggle" class="assistant-button">
+              <span class="spark">✦</span>
+              AI Assistant
+            </button>
+            <div class="avatar">AO</div>
+          </div>
+        </header>
+
+        <section id="practiceView" class="view active-view">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">GUIDED PRACTICE</p>
+              <h1>Register a student</h1>
+              <p>Complete the WAEC CASS student-entry workflow without using a live portal.</p>
+            </div>
+            <button id="restartTask" class="secondary-button">Restart task</button>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-step complete" data-step="1">
+              <span>1</span>
+              <div><strong>School setup</strong><small>Completed</small></div>
+            </div>
+            <div class="progress-line filled"></div>
+            <div class="progress-step current" data-step="2">
+              <span>2</span>
+              <div><strong>Student details</strong><small>In progress</small></div>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="3">
+              <span>3</span>
+              <div><strong>Subject selection</strong><small>Not started</small></div>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="4">
+              <span>4</span>
+              <div><strong>Confirmation</strong><small>Not started</small></div>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <section class="form-card">
+              <div class="card-heading">
+                <div>
+                  <p class="step-label">STEP 2 OF 4</p>
+                  <h2>Student profile</h2>
+                </div>
+                <span class="demo-tag">SIMULATION</span>
+              </div>
+
+              <div class="school-banner">
+                <div class="school-seal">BA</div>
+                <div>
+                  <strong>Baptist Academy, Gembu</strong>
+                  <span>4351113 · Taraba State · 2025 / 2026</span>
+                </div>
+                <button id="changeSchool" type="button">Change</button>
+              </div>
+
+              <form id="studentForm" novalidate>
+                <div class="form-section-title">
+                  <h3>Bio data</h3>
+                  <span>* Required fields</span>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    <span>Surname *</span>
+                    <input name="surname" value="John" required />
+                    <small class="error"></small>
+                  </label>
+                  <label>
+                    <span>First name *</span>
+                    <input name="firstName" value="Doe" required />
+                    <small class="error"></small>
+                  </label>
+                  <label>
+                    <span>Other name</span>
+                    <input name="otherName" value="Jane" />
+                  </label>
+                  <label>
+                    <span>Sex *</span>
+                    <select name="sex" required>
+                      <option value="">Select sex</option>
+                      <option selected>Male</option>
+                      <option>Female</option>
+                    </select>
+                    <small class="error"></small>
+                  </label>
+                  <label>
+                    <span>Date of birth *</span>
+                    <input name="dob" type="date" value="2006-12-25" required />
+                    <small class="error"></small>
+                  </label>
+                  <label>
+                    <span>Entry year *</span>
+                    <input name="entryYear" value="2025" required />
+                    <small class="error"></small>
+                  </label>
+                  <label>
+                    <span>Parent / guardian phone *</span>
+                    <input name="phone" value="+234 806 123 4567" required />
+                    <small class="error"></small>
+                  </label>
+                  <label>
+                    <span>Email address</span>
+                    <input name="email" type="email" value="hello@example.com" />
+                  </label>
+                  <label>
+                    <span>Disability</span>
+                    <select name="disability">
+                      <option>None</option>
+                      <option>Visual impairment</option>
+                      <option>Hearing impairment</option>
+                      <option>Physical impairment</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="form-footer">
+                  <span id="formStatus"><b>0</b> fields need attention</span>
+                  <div>
+                    <button type="button" id="saveDraft" class="secondary-button">Save draft</button>
+                    <button type="submit" class="primary-button">Continue to subjects <span>→</span></button>
+                  </div>
+                </div>
+              </form>
+            </section>
+
+            <aside id="assistantPanel" class="assistant-panel">
+              <div class="assistant-heading">
+                <div class="assistant-avatar">✦</div>
+                <div>
+                  <strong>TrenMe Assistant</strong>
+                  <span>Guiding this step</span>
+                </div>
+                <button id="closeAssistant" aria-label="Close assistant">×</button>
+              </div>
+              <div id="chatMessages" class="chat-messages">
+                <div class="chat-message assistant">
+                  Welcome! This step captures the student's bio data. Start by checking the surname and first name, then continue to subject selection.
+                </div>
+              </div>
+              <div class="tip-card" id="contextTip">
+                <span>TIP</span>
+                <p>Use the same name format used in the student's official documents.</p>
+              </div>
+              <div class="chat-input">
+                <button id="micButton" class="mic-button" title="Ask with voice" aria-label="Ask with voice">◉</button>
+                <input id="assistantInput" placeholder="Ask about this step..." />
+                <button id="sendMessage" aria-label="Send message">→</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="subjectsView" class="view">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">GUIDED PRACTICE</p>
+              <h1>Select subjects</h1>
+              <p>Move at least one subject to the selected list.</p>
+            </div>
+          </div>
+          <section class="form-card subject-card">
+            <div class="card-heading">
+              <div><p class="step-label">STEP 3 OF 4</p><h2>Student CASS subjects</h2></div>
+              <span class="demo-tag">SIMULATION</span>
+            </div>
+            <div class="subject-grid">
+              <div>
+                <label>Available subjects</label>
+                <div id="availableSubjects" class="subject-list"></div>
+              </div>
+              <div class="subject-actions">
+                <button id="addSubject" class="move-button">Add →</button>
+                <button id="removeSubject" class="move-button">← Remove</button>
+              </div>
+              <div>
+                <label>Selected subjects <span id="subjectCount">0 selected</span></label>
+                <div id="selectedSubjects" class="subject-list"></div>
+              </div>
+            </div>
+            <div class="form-footer">
+              <span id="subjectStatus">Select at least one subject</span>
+              <button id="continueConfirm" class="primary-button">Continue to confirmation <span>→</span></button>
+            </div>
+          </section>
+        </section>
+
+        <section id="confirmationView" class="view">
+          <div class="confirmation-card">
+            <div class="success-icon">✓</div>
+            <p class="eyebrow">TASK COMPLETE</p>
+            <h1>Student registered successfully</h1>
+            <p>The practice record was saved locally. No live WAEC system was contacted.</p>
+            <div class="record-summary">
+              <div><span>Student</span><strong id="summaryName">Doe John Jane</strong></div>
+              <div><span>CASS reference</span><strong id="summaryReference">254351113001</strong></div>
+              <div><span>Subjects</span><strong id="summarySubjects">0</strong></div>
+            </div>
+            <div class="confirmation-actions">
+              <button id="viewReport" class="secondary-button">View report</button>
+              <button id="registerAnother" class="primary-button">Register another student</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="placeholderView" class="view">
+          <div class="placeholder-card">
+            <div class="placeholder-icon">▦</div>
+            <h1 id="placeholderTitle">Module</h1>
+            <p>This area is included in the broader WAEC CASS simulator roadmap.</p>
+            <button class="secondary-button" data-back-practice>Back to practice</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
