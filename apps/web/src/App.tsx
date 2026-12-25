@@ -34,6 +34,9 @@ export default function App() {
   const [question, setQuestion] = useState('');
   const [messages, setMessages] = useState([{ from: 'assistant', text: 'Hello! I can explain this practice workflow. What would you like help with?' }]);
   const [done, setDone] = useState(false);
+  const [activeMenu, setActiveMenu] = useState('');
+  const [ribbonTab, setRibbonTab] = useState('Registration');
+  const [taskbarVisible, setTaskbarVisible] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [attempts, setAttempts] = useState(() => Number(localStorage.getItem('trenme-completed-tasks') || 0));
   const [learnerCount, setLearnerCount] = useState(3);
@@ -74,6 +77,7 @@ export default function App() {
   const complete = () => { setDone(true); setAttempts((n) => { const updated = n + 1; localStorage.setItem('trenme-completed-tasks', String(updated)); return updated; }); setLearnerCount((n) => n + 1); localStorage.setItem('trenme-draft', JSON.stringify(form)); };
 
   return <div className="app-shell">
+    <header className="setup-strip"><div><b>WAEC CASS Setup</b><span className="setup-indicator">{view === 'practice' ? `Step ${step + 1} of 4: ${steps[step]}` : view === 'progress' ? 'Practice progress' : 'Dashboard active'}</span></div><div className="setup-actions"><button onClick={start}>Restart practice flow</button><button onClick={() => setView('home')}>Skip to dashboard</button><button onClick={() => setTaskbarVisible(!taskbarVisible)}>{taskbarVisible ? 'Toggle taskbar' : 'Show taskbar'}</button></div></header>
     <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
       <a className="brand" href="#home" onClick={(e) => { e.preventDefault(); setView('home'); }}><span className="brand-mark">t</span><span><b>trenme</b><small>Practice makes ready.</small></span></a>
       <div className="workspace-label">WORKSPACE</div>
@@ -90,8 +94,37 @@ export default function App() {
     </aside>
     <main className="main-area">
       <header className="topbar"><button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu"><Menu size={20} /></button><div className="crumb">Workspace <span>/</span> <b>{view === 'home' ? 'Overview' : view === 'progress' ? 'My progress' : 'Practice'}</b></div><div className="top-actions"><span className="offline-pill"><span /> Offline ready</span><button className="icon-button" aria-label="Notifications" onClick={() => setToast('You’re all caught up')}><span className="notification-dot" />◌</button><span className="top-avatar">AO</span></div></header>
-      <div className="content">
+      <nav className="classic-menubar" aria-label="WAEC application menu">
+        {['File', 'Register', 'Edit', 'Reports', 'Administration', 'Tools', 'Help'].map((name) => <div className="menu-wrap" key={name}>
+          <button className={activeMenu === name ? 'menu-item menu-open' : 'menu-item'} onClick={() => setActiveMenu(activeMenu === name ? '' : name)}>{name}</button>
+          {activeMenu === name && <div className="classic-dropdown">
+            {(name === 'File' ? ['Save practice draft', 'Return to dashboard'] : name === 'Register' ? ['Student registration', 'Student and subject selection'] : name === 'Reports' ? ['Practice progress', 'Registration summary'] : name === 'Tools' || name === 'Help' ? ['Listen to instructions', 'Practice assistant'] : ['School details', 'Practice workspace']).map((item) => <button key={item} onClick={() => {
+              setActiveMenu('');
+              if (item.toLowerCase().includes('assistant')) setAssistantOpen(true);
+              else if (item.toLowerCase().includes('progress') || item.toLowerCase().includes('summary')) setView('progress');
+              else if (item.toLowerCase().includes('listen')) speak('This is a guided WAEC CASS practice simulation. Follow each step and use sample information only.');
+              else if (item.toLowerCase().includes('save')) saveDraft();
+              else if (item.toLowerCase().includes('registration') || item.toLowerCase().includes('subject')) start();
+              else setToast('This workspace uses fictional practice data');
+            }}>{item}</button>)}
+          </div>}
+        </div>)}
+      </nav>
+      <div className="classic-ribbon-tabs">{['Registration', 'Administration', 'Reports', 'Help'].map((tab) => <button key={tab} className={ribbonTab === tab ? 'ribbon-tab active' : 'ribbon-tab'} onClick={() => setRibbonTab(tab)}>{tab}</button>)}</div>
+      <div className="classic-ribbon">
+        {(ribbonTab === 'Registration' ? ['School details', 'Students & subjects', 'Edit registration', 'Subject basis', 'Candidate basis', 'Edit CASS', 'Close'] : ribbonTab === 'Reports' ? ['Practice progress', 'Registration summary', 'Export practice report'] : ribbonTab === 'Administration' ? ['School details', 'Offline status', 'Practice guide'] : ['Quick guide', 'Voice instructions', 'Ask assistant']).map((label, index) => <button className="ribbon-command" key={label} onClick={() => {
+          if (label.toLowerCase().includes('progress') || label.toLowerCase().includes('summary')) setView('progress');
+          else if (label.toLowerCase().includes('assistant')) setAssistantOpen(true);
+          else if (label.toLowerCase().includes('listen')) speak('Use the ribbon or practice steps to navigate. Your draft stays on this device.');
+          else if (label === 'Close') setView('home');
+          else if (label.toLowerCase().includes('subject')) { start(); setStep(2); }
+          else if (label.toLowerCase().includes('cass') || label.toLowerCase().includes('registration')) start();
+          else setToast('This workspace uses fictional practice data');
+        }}><span className={`ribbon-art ribbon-art-${index % 6}`}>{['School', 'Learners', 'Edit', 'Subject', 'Candidate', 'CASS', 'Exit'][index % 7]}</span><span className="ribbon-label">{label}</span><small>{index < 2 ? 'Registration' : index < 6 ? 'CASS Capture' : 'Log Out | Quit'}</small></button>)}
+      </div>
+      <div className={view === 'home' ? 'content dashboard-content' : 'content'}>
         {view === 'home' && <>
+          <div className="waec-dashboard"><div className="record-badge"><i /> Baptist Academy, Gembu <span>·</span> {attempts} Practice Tasks Completed</div><div className="canvas-info"><span>WAEC member states · CASS capture practice environment</span><button onClick={start}>Open CASS Entry <ArrowRight size={14} /></button></div></div>
           <div className="welcome-row"><div><div className="eyebrow">MONDAY, 12 MAY 2025 <span className="eyebrow-dot" /> GOOD MORNING</div><h1>Good morning, Alex <span className="wave">✳</span></h1><p className="subheading">A little practice today builds confidence for the real thing.</p></div><button className="outline-button" onClick={() => setToast('Your workspace is in practice mode')}><span className="live-dot" /> Practice workspace <ChevronDown size={15} /></button></div>
           <section className="hero-card"><div className="hero-copy"><span className="hero-kicker"><span className="kicker-line" /> YOUR LEARNING PATH</span><h2>Get ready for<br />WAEC CASS.</h2><p>Practise student registration in a safe, guided environment. Nothing you enter here reaches a live portal.</p><button className="primary-button" onClick={start}><Play size={15} fill="currentColor" /> Continue learning <ArrowRight size={16} /></button><div className="hero-note"><ShieldCheck size={15} /> Safe practice · No live records</div></div><div className="hero-art"><div className="art-glow" /><div className="art-circle c1" /><div className="art-circle c2" /><div className="art-sheet"><div className="sheet-top"><span className="sheet-mini-brand">t</span><span>WAEC CASS</span><span className="sheet-dots">•••</span></div><div className="sheet-title">Candidate registration <span className="check-badge"><Check size={11} /></span></div><div className="sheet-label">STUDENT DETAILS</div><div className="sheet-line wide" /><div className="sheet-line half" /><div className="sheet-label sheet-label2">SUBJECT SELECTION</div><div className="sheet-tags"><i>English</i><i>Maths</i><i>Biology</i></div><div className="sheet-footer"><span><CheckCircle2 size={13} /> Draft saved</span><span className="sheet-next">Next <ArrowRight size={12} /></span></div></div><div className="float-card float-card-top"><span className="float-check"><Check size={13} /></span><span><b>Looking good!</b><small>Required fields complete</small></span></div><div className="float-card float-card-bottom"><span className="float-spark"><Sparkles size={16} /></span><span><b>You’ve got this</b><small>One step at a time</small></span></div><span className="decor-star">✳</span><span className="decor-plus">+</span></div></section>
           <div className="section-heading"><div><div className="eyebrow">YOUR WORKSPACE</div><h2 className="section-title">A good place to start</h2></div><button className="text-button" onClick={() => setView('progress')}>View your progress <ArrowRight size={15} /></button></div>
@@ -104,6 +137,8 @@ export default function App() {
       </div>
       <footer className="footer"><span>© 2025 TrenMe · Built for confident practice</span><span><span className="footer-safe"><ShieldCheck size={13} /> Safe training environment</span><button onClick={() => setAssistantOpen(true)}>Help</button></span></footer>
     </main>
+    {taskbarVisible && <div className="win-taskbar"><button className="taskbar-hide" onClick={() => setTaskbarVisible(false)}>Hide Bar</button><div className="taskbar-icons"><button className="windows-start" title="Start"><span /><span /><span /><span /></button><button title="Search" onClick={() => setToast('This is the TrenMe practice workspace')}>⌕</button><button title="File Explorer" onClick={() => setToast('Practice drafts stay on this device')}>▣</button><button title="WAEC CASS Offline" className="taskbar-active" onClick={() => setView('home')}>W</button></div><div className="taskbar-clock"><b>{new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</b><span>{new Date().toLocaleDateString()}</span></div></div>}
+    {!taskbarVisible && <button className="restore-taskbar" onClick={() => setTaskbarVisible(true)}>Show taskbar</button>}
     <button className="assistant-fab" onClick={() => setAssistantOpen(true)} aria-label="Open practice assistant"><MessageCircle size={19} /><span>Need help?</span></button>
     {assistantOpen && <div className="assistant-panel"><div className="assistant-head"><span className="assistant-mark"><Sparkles size={16} /></span><div><b>Practice assistant</b><small><span className="online-dot" /> Here to guide you</small></div><button onClick={() => setAssistantOpen(false)} aria-label="Close assistant"><X size={18} /></button></div><div className="assistant-context"><BookOpen size={14} /> WAEC CASS · {steps[step]}</div><div className="chat-messages">{messages.map((m, i) => <div key={i} className={`chat-bubble ${m.from}`}>{m.text}</div>)}</div><div className="assistant-prompts"><button onClick={() => { setQuestion('How do I choose subjects?'); }}>Choosing subjects</button><button onClick={() => { setQuestion('What details are required?'); }}>Required details</button></div><form className="chat-form" onSubmit={(e) => { e.preventDefault(); answerQuestion(); }}><input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Ask a question..." aria-label="Ask the assistant" /><button type="button" onClick={() => speak(messages[messages.length - 1].text)} aria-label="Read answer aloud"><Volume2 size={17} /></button><button className="send-button" aria-label="Send question"><Send size={16} /></button></form><div className="assistant-foot"><LockKeyhole size={12} /> Answers use this training guide only</div></div>}
     {toast && <div className="toast"><CheckCircle2 size={17} />{toast}</div>}

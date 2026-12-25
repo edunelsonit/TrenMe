@@ -100,7 +100,7 @@ Deploy approved simulations to staff and partner schools, reduce avoidable data-
 
 ## Project structure
 
-The current WAEC CASS prototype lives in `backend/` and `frontend/`. For the planned multi-module product, see [the recommended project structure](docs/project-structure.md), including module boundaries and a staged migration path.
+The React and TypeScript WAEC CASS prototype lives in `apps/web/` and the Node.js API in `apps/api/`. The earlier static prototype remains in `backend/` and `frontend/`. For the recommended multi-module structure, see [the project structure guide](docs/project-structure.md).
 
 ## Recommended pilot
 
@@ -137,6 +137,7 @@ A React and TypeScript WAEC CASS prototype is available in `apps/web/`, with a s
 - Spoken step instructions through browser text-to-speech.
 - A contextual practice assistant with suggested questions.
 - Workspace overview and learner progress views.
+- The classic WAEC desktop design with Windows-style menus, ribbon commands, crest background, status bar, and taskbar.
 - Responsive layouts and a read-only sample data API.
 
 The prototype does not write to the supplied SQLite database or connect to WAEC. Use fictional information only; drafts are saved in the browser on the current device.

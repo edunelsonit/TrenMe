@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAEC CASS Offline (4351113-BAPTIST ACADEMY, GEMBU)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Segoe+UI:wght@400;600;700&display=swap');
+
+    :root {
+      --win-border: #6c7a89;
+      --ribbon-bg: #f5f7fa;
+      --ribbon-border: #cfd7e3;
+      --accent-blue: #1e5aa8;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+      background: #1b365d;
+      overflow-x: hidden;
+    }
+
+    /* Classic Windows Title Bar */
+    .win-titlebar {
+      background: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%);
+      border-bottom: 1px solid #c9d2de;
+    }
+
+    .win-btn {
+      width: 44px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #222;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .win-btn:hover { background: #e3e8ef; }
+    .win-btn-close:hover { background: #e81123; color: #fff; }
+
+    /* Menu & Ribbon Tabs */
+    .menu-item {
+      padding: 3px 8px;
+      font-size: 12px;
+      color: #1f2937;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .menu-item:hover, .menu-item.active {
+      background: #dce7f7;
+      outline: 1px solid #8eb4e3;
+    }
+    .menu-item.open {
+      background: #0078d7;
+      color: #ffffff;
+      outline: 1px solid #005a9e;
+    }
+
+    /* Classic Windows Dropdown Menu */
+    .win-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 210px;
+      background: #f2f2f2;
+      border: 1px solid #a0a0a0;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.22);
+      padding: 2px;
+      z-index: 60;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 12px;
+    }
+    .win-dd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 14px 5px 24px;
+      color: #111827;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+    }
+    .win-dd-item:hover, .win-dd-item.dd-active {
+      background: #0078d7;
+      color: #ffffff;
+    }
+    .win-dd-sep {
+      height: 1px;
+      background: #d0d0d0;
+      margin: 3px 4px;
+    }
+    .win-submenu {
+      display: none;
+      position: absolute;
+      left: 100%;
+      top: -2px;
+      min-width: 170px;
+      background: #f2f2f2;
+      border: 1px solid #a0a0a0;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.22);
+      padding: 2px;
+      z-index: 65;
+    }
+    .win-dd-item:hover > .win-submenu {
+      display: block;
+    }
+
+    .ribbon-tab {
+      padding: 5px 14px;
+      font-size: 12px;
+      color: #334155;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 3px 3px 0 0;
+      cursor: pointer;
+      position: relative;
+    }
+    .ribbon-tab:hover {
+      background: #eef4fc;
+      color: #0f172a;
+    }
+    .ribbon-tab.active {
+      background: #ffffff;
+      color: #1e3a8a;
+      border-color: #c7d2e2;
+      font-weight: 600;
+      margin-bottom: -1px;
+      z-index: 2;
+    }
+
+    .ribbon-group {
+      border-right: 1px solid #cfd8e3;
+      padding: 4px 10px 2px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: fit-content;
+    }
+    .ribbon-group:last-child { border-right: none; }
+
+    .ribbon-cmd {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 4px 7px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      min-width: 58px;
+      transition: all 0.12s ease;
+    }
+    .ribbon-cmd:hover {
+      background: linear-gradient(180deg, #eaf3ff 0%, #cde0fa 100%);
+      border-color: #7da8dc;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
+    }
+    .ribbon-cmd:active {
+      background: linear-gradient(180deg, #bdd7fa 0%, #9fc3f5 100%);
+      border-color: #4f81bd;
+    }
+
+    /* Main WAEC Canvas Background */
+    .waec-canvas {
+      position: relative;
+      background:
+        radial-gradient(circle at 52% 48%, rgba(255, 255, 255, 0.72) 0%, rgba(214, 224, 245, 0.45) 45%, rgba(128, 152, 214, 0.78) 100%),
+        linear-gradient(180deg, #7f98d6 0%, #9cb0e0 34%, #cfd8ee 72%, #f4f6fb 100%);
+      overflow: hidden;
+    }
+
+    /* Tiled watermark layer */
+    .waec-watermark {
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      pointer-events: none;
+      background-size: 240px 240px;
+    }
+
+    /* Glossy Flag Badges */
+    .gloss-flag {
+      position: relative;
+      width: 46px;
+      height: 29px;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.35), inset 0 0 0 1px rgba(255,255,255,0.45);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .gloss-flag:hover {
+      transform: translateX(4px) scale(1.06);
+      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.45), inset 0 0 0 1px rgba(255,255,255,0.75);
+    }
+    .gloss-flag::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(165deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.12) 48%, rgba(0,0,0,0.16) 52%, rgba(0,0,0,0.05) 100%);
+      pointer-events: none;
+    }
+
+    /* Crest nodes */
+    .crest-node {
+      transition: transform 0.2s ease, filter 0.2s ease;
+      cursor: pointer;
+    }
+    .crest-node:hover {
+      transform: scale(1.07);
+      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.35));
+    }
+
+    /* Windows 11 Taskbar */
+    .win11-taskbar {
+      background: rgba(235, 241, 248, 0.92);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.14);
+    }
+    .task-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s ease;
+      cursor: pointer;
+    }
+    .task-icon:hover { background: rgba(255, 255, 255, 0.75); }
+    .task-icon.active {
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 -2px 0 #1e5aa8;
+    }
+
+    /* Classic mode hides interactive helper badges */
+    body.classic-view .mode-badge { display: none; }
+
+    /* Disabled Ribbon State during initial setup steps */
+    .ribbon-disabled {
+      filter: grayscale(100%) opacity(0.55);
+      pointer-events: none;
+    }
+
+    /* Classic Windows Wizard Dialog */
+    .win-dialog {
+      background: #f0f0f0;
+      border: 1px solid #64748b;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+    .win-classic-btn {
+      background: linear-gradient(180deg, #f8f8f8 0%, #e1e1e1 100%);
+      border: 1px solid #8c8c8c;
+      color: #111827;
+      padding: 4px 16px;
+      font-size: 12px;
+      min-width: 96px;
+      cursor: pointer;
+    }
+    .win-classic-btn:hover {
+      background: linear-gradient(180deg, #eaf3ff 0%, #d4e6fb 100%);
+      border-color: #3c7fb1;
+    }
+    .win-classic-btn:active {
+      background: #cde2f7;
+    }
+    .win-fieldset {
+      border: 1px solid #c5c5c5;
+      padding: 10px 14px 12px 14px;
+      border-radius: 2px;
+    }
+    .win-fieldset legend {
+      font-size: 12px;
+      padding: 0 4px;
+      color: #1f2937;
+    }
+    .win-input {
+      border: 1px solid #7a7a7a;
+      background: #ffffff;
+      padding: 2px 5px;
+      font-size: 12px;
+      color: #111827;
+      outline: none;
+    }
+    .win-input:focus {
+      border-color: #0078d7;
+      box-shadow: 0 0 0 1px rgba(0, 120, 215, 0.25);
+    }
+    .win-input[readonly], .win-input:disabled {
+      background: #f0f0f0;
+      color: #555555;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Subtle Outer Setup Control Bar -->
+  <div class="bg-[#0f2340] text-slate-100 text-[11px] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 shrink-0">
+    <div class="flex items-center gap-2">
+      <span class="font-semibold text-amber-300">WAEC CASS Setup</span>
+      <span id="stepIndicator" class="px-2 py-0.5 rounded bg-slate-800 border border-slate-600 text-slate-200">
+        Step 1 of 6: Restore Backup
+      </span>
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" onclick="startSetupWizard(1)" class="px-2.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white font-medium">
+        Restart Setup Flow
+      </button>
+      <button type="button" onclick="skipToDashboard()" class="px-2.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-100">
+        Skip to Dashboard
+      </button>
+      <button type="button" onclick="toggleTaskbar()" class="px-2.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-100">
+        Toggle Taskbar
+      </button>
+    </div>
+  </div>
+
+  <!-- Desktop Shell -->
+  <div id="desktopShell" class="flex-1 flex flex-col w-full h-full">
+
+    <!-- Application Window Frame -->
+    <div id="appWindow" class="flex-1 flex flex-col bg-white border border-[#5e6e82] shadow-2xl overflow-hidden">
+
+      <!-- Title Bar -->
+      <div class="win-titlebar flex items-center justify-between pl-2.5 select-none h-[31px] shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <!-- Mini WAEC Starburst Icon -->
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+            <polygon points="16,1 19,10 29,6 23,14 31,19 21,21 25,30 16,24 7,30 11,21 1,19 9,14 3,6 13,10" fill="#facc15" stroke="#1e3a8a" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="6" fill="#1e3a8a"/>
+          </svg>
+          <span id="windowTitleText" class="text-[12px] text-slate-800 font-normal truncate">
+            WAEC CASS Offline
+          </span>
+        </div>
+
+        <div class="flex items-center shrink-0">
+          <button type="button" class="win-btn" title="Minimize" onclick="toggleTaskbar()">&#8211;</button>
+          <button type="button" class="win-btn" title="Toggle Fullscreen" onclick="toggleFullscreen()">&#9744;</button>
+          <button type="button" class="win-btn win-btn-close" title="Close" onclick="openModal('close')">&#10005;</button>
+        </div>
+      </div>
+
+      <!-- Classic Menu Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-2 py-0.5 bg-[#f7f9fc] border-b border-[#d5dde8] shrink-0 relative z-30">
+        <nav id="topMenuBar" class="flex flex-wrap items-center gap-0.5" aria-label="Application Menu">
+          <!-- File Menu with Classic Dropdown -->
+          <div class="relative">
+            <span id="menuFileTrigger" class="menu-item" onclick="toggleTopMenu('file', event)">File</span>
+            <div id="menuFileDropdown" class="win-dropdown hidden">
+              <div class="win-dd-item" onclick="openChangePasswordModal()">Change Password</div>
+              <div class="win-dd-sep"></div>
+              <div class="win-dd-item" onclick="openSystemDateModal()">Change System Date/Time</div>
+              <div id="menuLogoutItem" class="win-dd-item" onclick="handleMenuLogout()">LogOut GEMKROOK</div>
+              <div class="win-dd-sep"></div>
+              <div class="win-dd-item" onclick="closeAllMenus(); openModal('close')">Exit</div>
+            </div>
+          </div>
+
+          <!-- Register Menu with Classic Dropdown & Submenu -->
+          <div class="relative">
+            <span id="menuRegisterTrigger" class="menu-item" onclick="toggleTopMenu('register', event)">Register</span>
+            <div id="menuRegisterDropdown" class="win-dropdown hidden">
+              <div class="win-dd-item" onclick="openSchoolDetailsModal()">School Details</div>
+              <div class="win-dd-sep"></div>
+              <div class="win-dd-item" onclick="openSubjectConfigAlertModal()">Student and Subject Selection</div>
+              <div class="win-dd-sep"></div>
+              <div class="win-dd-item">
+                <span>Capture CASS Entries</span>
+                <span class="ml-3 text-[10px]">&#9656;</span>
+                <div class="win-submenu">
+                  <div class="win-dd-item" onclick="closeAllMenus(); openModal('subject-basis')">Subject Basis</div>
+                  <div class="win-dd-item" onclick="closeAllMenus(); openModal('candidate-basis')">Candidate Basis</div>
+                  <div class="win-dd-item" onclick="closeAllMenus(); openModal('edit-cass')">Edit CASS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <span class="menu-item" onclick="closeAllMenus(); openModal('edit-cass')">Edit</span>
+          <!-- Reports Menu with Classic Dropdown -->
+          <div class="relative">
+            <span id="menuReportsTrigger" class="menu-item" onclick="toggleTopMenu('reports', event)">Reports</span>
+            <div id="menuReportsDropdown" class="win-dropdown hidden">
+              <div class="win-dd-item" onclick="closeAllMenus(); openReportModal('reg-summary')">Candidate Registration Summary</div>
+              <div class="win-dd-sep"></div>
+              <div class="win-dd-item" onclick="closeAllMenus(); openModal('subject-basis')">CASS Score Sheet (Subject Basis)</div>
+              <div class="win-dd-item" onclick="closeAllMenus(); openModal('candidate-basis')">CASS Score Sheet (Candidate Basis)</div>
+              <div class="win-dd-sep"></div>
+              <div class="win-dd-item" onclick="closeAllMenus(); openReportModal('export-print')">Export to CSV / Print Report</div>
+            </div>
+          </div>
+
+          <!-- Administration Menu with Classic Dropdown -->
+          <div class="relative">
+            <span id="menuAdminTrigger" class="menu-item" onclick="toggleTopMenu('admin', event)">Administration</span>
+            <div id="menuAdminDropdown" class="win-dropdown hidden">
+              <div class="win-dd-item" onclick="closeAllMenus(); openAdminModal('update-centre')">Update Centre Details</div>
+              <div class="win-dd-sep"></div>
+              <div class="win-dd-item" onclick="closeAllMenus(); backupDatabase()">Backup Database</div>
+              <div class="win-dd-item" onclick="closeAllMenus(); triggerRestoreDatabase()">Restore Database</div>
+              <div class="win-dd-sep"></div>
+              <div class="win-dd-item" onclick="closeAllMenus(); openAdminModal('manage-users')">Manage Users</div>
+              <div class="win-dd-item" onclick="closeAllMenus(); openAdminModal('session-setup')">Academic Session Setup</div>
+            </div>
+          </div>
+
+          <!-- Tools Menu with Classic Dropdown -->
+          <div class="relative">
+            <span id="menuToolsTrigger" class="menu-item" onclick="toggleTopMenu('tools', event)">Tools</span>
+            <div id="menuToolsDropdown" class="win-dropdown hidden">
+              <div class="win-dd-item" onclick="closeAllMenus(); openCalculator()">System Calculator</div>
+              <div class="win-dd-sep"></div>
+              <div class="win-dd-item" onclick="closeAllMenus(); validateAllCassEntries()">Validate CASS Entries</div>
+              <div class="win-dd-item" onclick="closeAllMenus(); openAdminModal('sync-status')">Sync Status Check</div>
+            </div>
+          </div>
+          <span class="menu-item" onclick="closeAllMenus(); switchTab('Help')">Help</span>
+        </nav>
+
+        <!-- Hidden Restore File Input -->
+        <input id="restoreFileInput" type="file" accept=".json,application/json" class="hidden" onchange="handleRestoreFile(event)" />
+      </div>
+
+      <!-- Ribbon Tabs -->
+      <div class="flex items-end gap-1 px-2 pt-1 bg-[#f7f9fc] border-b border-[#c7d2e2] shrink-0">
+        <button type="button" class="ribbon-tab active" data-tab="Registration" onclick="switchTab('Registration')">Registration</button>
+        <button type="button" class="ribbon-tab" data-tab="Administration" onclick="switchTab('Administration')">Administration</button>
+        <button type="button" class="ribbon-tab" data-tab="Reports" onclick="switchTab('Reports')">Reports</button>
+        <button type="button" class="ribbon-tab" data-tab="Help" onclick="switchTab('Help')">Help</button>
+      </div>
+
+      <!-- Ribbon Command Panel -->
+      <div id="ribbonPanel" class="flex items-stretch gap-1 px-2 py-1.5 bg-white border-b border-[#cfd7e3] overflow-x-auto shrink-0 min-h-[82px]"></div>
+
+      <!-- Main WAEC Canvas -->
+      <main class="waec-canvas flex-1 flex flex-col justify-between relative min-h-[420px]">
+        <!-- Watermark Layer -->
+        <div id="watermarkLayer" class="waec-watermark"></div>
+
+        <!-- Top Overlay Title & Record Badge -->
+        <div class="relative z-10 flex flex-wrap items-start justify-between gap-2 px-5 pt-4 pointer-events-none">
+          <div>
+            <h1 class="text-white text-[18px] sm:text-[21px] font-bold tracking-wide drop-shadow">
+              CASS Capture Management System
+            </h1>
+            <p class="text-white/95 text-[12px] sm:text-[13px] italic font-medium pl-12 sm:pl-24 drop-shadow">
+              ...automation made easy
+            </p>
+          </div>
+
+          <div class="mode-badge pointer-events-auto bg-slate-900/65 text-white text-[11px] px-3 py-1.5 rounded border border-white/25 backdrop-blur-sm flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="recordSummaryText">Baptist Academy, Gembu • 0 Students Saved</span>
+          </div>
+        </div>
+
+        <!-- Center Content: Left Flags + Radial Member Crests -->
+        <div class="relative z-10 flex-1 flex items-center px-3 sm:px-8 py-2">
+          <!-- Left Vertical Stack of 5 Glossy Flags -->
+          <div class="flex flex-col gap-3.5 sm:gap-4 shrink-0 z-20" aria-label="WAEC Member Countries">
+            <!-- The Gambia -->
+            <button type="button" class="gloss-flag" title="The Gambia (WAEC Member)" onclick="selectCountry('gambia')">
+              <svg viewBox="0 0 60 38" class="w-full h-full">
+                <rect width="60" height="12" y="0" fill="#ce1126"/>
+                <rect width="60" height="2" y="12" fill="#ffffff"/>
+                <rect width="60" height="12" y="14" fill="#0c1c8c"/>
+                <rect width="60" height="2" y="26" fill="#ffffff"/>
+                <rect width="60" height="10" y="28" fill="#3a7728"/>
+              </svg>
+            </button>
+            <!-- Ghana -->
+            <button type="button" class="gloss-flag" title="Ghana (WAEC Member)" onclick="selectCountry('ghana')">
+              <svg viewBox="0 0 60 38" class="w-full h-full">
+                <rect width="60" height="12.6" y="0" fill="#ce1126"/>
+                <rect width="60" height="12.6" y="12.6" fill="#fcd116"/>
+                <rect width="60" height="12.8" y="25.2" fill="#006b3f"/>
+                <polygon points="30,13.5 32,19.2 38,19.2 33.2,22.8 35,28.5 30,25 25,28.5 26.8,22.8 22,19.2 28,19.2" fill="#000000"/>
+              </svg>
+            </button>
+            <!-- Liberia -->
+            <button type="button" class="gloss-flag" title="Liberia (WAEC Member)" onclick="selectCountry('liberia')">
+              <svg viewBox="0 0 60 38" class="w-full h-full">
+                <rect width="60" height="38" fill="#bf0a30"/>
+                <rect width="60" height="3.5" y="3.5" fill="#fff"/>
+                <rect width="60" height="3.5" y="10.5" fill="#fff"/>
+                <rect width="60" height="3.5" y="17.5" fill="#fff"/>
+                <rect width="60" height="3.5" y="24.5" fill="#fff"/>
+                <rect width="60" height="3.5" y="31.5" fill="#fff"/>
+                <rect width="20" height="21" fill="#002868"/>
+                <polygon points="10,4.5 11.8,9.8 17.4,9.8 12.9,13 14.6,18.2 10,15 5.4,18.2 7.1,13 2.6,9.8 8.2,9.8" fill="#fff"/>
+              </svg>
+            </button>
+            <!-- Nigeria -->
+            <button type="button" class="gloss-flag" title="Nigeria (WAEC Member)" onclick="selectCountry('nigeria')">
+              <svg viewBox="0 0 60 38" class="w-full h-full">
+                <rect width="20" height="38" x="0" fill="#008751"/>
+                <rect width="20" height="38" x="20" fill="#ffffff"/>
+                <rect width="20" height="38" x="40" fill="#008751"/>
+              </svg>
+            </button>
+            <!-- Sierra Leone -->
+            <button type="button" class="gloss-flag" title="Sierra Leone (WAEC Member)" onclick="selectCountry('sierraleone')">
+              <svg viewBox="0 0 60 38" class="w-full h-full">
+                <rect width="60" height="12.6" y="0" fill="#1eb53a"/>
+                <rect width="60" height="12.6" y="12.6" fill="#ffffff"/>
+                <rect width="60" height="12.8" y="25.2" fill="#0072c6"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Radial Crest Diagram -->
+          <div class="flex-1 flex items-center justify-center relative">
+            <div class="relative w-full max-w-[680px] aspect-[16/10] flex items-center justify-center">
+              <!-- Connecting Ring & Spokes SVG -->
+              <svg viewBox="0 0 680 420" class="w-full h-full overflow-visible" role="img" aria-label="WAEC Member States Radial Emblem">
+                <defs>
+                  <filter id="crestShadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.28"/>
+                  </filter>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.55"/>
+                    <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#64748b" stop-opacity="0.55"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Outer Ring Arc -->
+                <ellipse cx="350" cy="222" rx="188" ry="118" fill="none" stroke="url(#ringGrad)" stroke-width="18"/>
+
+                <!-- Spokes from WAEC Center to 5 Crests -->
+                <g stroke="#64748b" stroke-width="7" stroke-opacity="0.48">
+                  <line x1="350" y1="222" x2="350" y2="92"/>
+                  <line x1="350" y1="222" x2="495" y2="195"/>
+                  <line x1="350" y1="222" x2="452" y2="338"/>
+                  <line x1="350" y1="222" x2="246" y2="338"/>
+                  <line x1="350" y1="222" x2="205" y2="195"/>
+                </g>
+
+                <!-- Central WAEC Starburst Seal -->
+                <g class="crest-node" filter="url(#crestShadow)" onclick="selectCountry('waec')">
+                  <polygon
+                    points="350,152 365,186 402,166 385,202 424,207 389,226 418,255 379,250 385,289 356,262 350,298 344,262 315,289 321,250 282,255 311,226 276,207 315,202 298,166 335,186"
+                    fill="#facc15" stroke="#1e3a8a" stroke-width="3"/>
+                  <circle cx="350" cy="222" r="34" fill="#1e3a8a" stroke="#fde047" stroke-width="3"/>
+                  <text x="350" y="218" text-anchor="middle" fill="#fde047" font-size="16" font-weight="800" letter-spacing="1">WAEC</text>
+                  <text x="350" y="235" text-anchor="middle" fill="#ffffff" font-size="6.5" font-weight="600" letter-spacing="0.4">WEST AFRICAN</text>
+                  <text x="350" y="244" text-anchor="middle" fill="#ffffff" font-size="6.5" font-weight="600" letter-spacing="0.4">EXAMINATIONS</text>
+                </g>
+
+                <!-- Top Crest: GHANA -->
+                <g class="crest-node" filter="url(#crestShadow)" onclick="selectCountry('ghana')">
+                  <!-- Eagles -->
+                  <path d="M312,78 C295,55 275,52 262,64 C278,66 287,77 294,95 L322,98 Z" fill="#eab308" stroke="#713f12" stroke-width="1.5"/>
+                  <path d="M388,78 C405,55 425,52 438,64 C422,66 413,77 406,95 L378,98 Z" fill="#eab308" stroke="#713f12" stroke-width="1.5"/>
+                  <!-- Shield -->
+                  <path d="M322,72 L378,72 L374,114 C364,128 350,134 350,134 C350,134 336,128 326,114 Z" fill="#006b3f" stroke="#1e293b" stroke-width="2"/>
+                  <line x1="350" y1="72" x2="350" y2="133" stroke="#111" stroke-width="2.5"/>
+                  <line x1="324" y1="102" x2="376" y2="102" stroke="#111" stroke-width="2.5"/>
+                  <polygon points="350,76 353,84 361,84 355,89 357,97 350,92 343,97 345,89 339,84 347,84" fill="#111"/>
+                  <!-- Banner -->
+                  <path d="M300,126 Q350,148 400,126 L394,140 Q350,158 306,140 Z" fill="#facc15" stroke="#854d0e" stroke-width="1.2"/>
+                  <text x="350" y="139" text-anchor="middle" fill="#111827" font-size="7.5" font-weight="800">FREEDOM AND JUSTICE</text>
+                </g>
+
+                <!-- Right Crest: LIBERIA -->
+                <g class="crest-node" filter="url(#crestShadow)" onclick="selectCountry('liberia')">
+                  <ellipse cx="520" cy="204" rx="54" ry="38" fill="#1d4ed8" stroke="#1e293b" stroke-width="2.5"/>
+                  <path d="M482,212 Q520,192 558,212 L552,232 Q520,242 488,232 Z" fill="#0284c7"/>
+                  <!-- Palm Tree -->
+                  <path d="M532,226 Q536,198 542,184" stroke="#78350f" stroke-width="4" fill="none"/>
+                  <path d="M542,184 Q525,176 514,186 M542,184 Q556,177 564,191 M542,184 Q535,170 524,174" stroke="#15803d" stroke-width="3" fill="none"/>
+                  <!-- Ship -->
+                  <path d="M492,214 L524,214 L518,223 L498,223 Z" fill="#f8fafc" stroke="#334155" stroke-width="1"/>
+                  <line x1="508" y1="196" x2="508" y2="214" stroke="#1e293b" stroke-width="1.5"/>
+                  <!-- Banners -->
+                  <path d="M462,180 Q520,158 578,180 L572,190 Q520,170 468,190 Z" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+                  <text x="520" y="177" text-anchor="middle" fill="#0f172a" font-size="6.8" font-weight="700">THE LOVE OF LIBERTY</text>
+                  <path d="M466,234 Q520,256 574,234 L568,244 Q520,262 472,244 Z" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+                  <text x="520" y="247" text-anchor="middle" fill="#0f172a" font-size="6.8" font-weight="700">REPUBLIC OF LIBERIA</text>
+                </g>
+
+                <!-- Bottom-Right Crest: SIERRA LEONE -->
+                <g class="crest-node" filter="url(#crestShadow)" onclick="selectCountry('sierraleone')">
+                  <!-- Lions -->
+                  <ellipse cx="428" cy="316" rx="18" ry="26" fill="#eab308" stroke="#713f12" stroke-width="1.5"/>
+                  <ellipse cx="496" cy="316" rx="18" ry="26" fill="#eab308" stroke="#713f12" stroke-width="1.5"/>
+                  <!-- Shield -->
+                  <path d="M438,284 L486,284 L482,326 C472,338 462,342 462,342 C462,342 452,338 442,326 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                  <rect x="440" y="286" width="44" height="16" fill="#1eb53a"/>
+                  <rect x="440" y="318" width="44" height="10" fill="#0072c6"/>
+                  <polygon points="450,315 454,304 458,315" fill="#dc2626"/>
+                  <polygon points="460,315 464,304 468,315" fill="#dc2626"/>
+                  <polygon points="470,315 474,304 478,315" fill="#dc2626"/>
+                  <!-- Banner -->
+                  <path d="M412,334 Q462,354 512,334 L506,346 Q462,362 418,346 Z" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+                  <text x="462" y="347" text-anchor="middle" fill="#0f172a" font-size="7" font-weight="800">UNITY FREEDOM JUSTICE</text>
+                </g>
+
+                <!-- Bottom-Left Crest: NIGERIA -->
+                <g class="crest-node" filter="url(#crestShadow)" onclick="selectCountry('nigeria')">
+                  <!-- Horses -->
+                  <path d="M214,332 C202,312 206,292 222,286 L232,326 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                  <path d="M298,332 C310,312 306,292 290,286 L280,326 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                  <!-- Eagle -->
+                  <path d="M236,272 Q256,256 276,272 L264,284 L248,284 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+                  <!-- Shield -->
+                  <path d="M234,282 L278,282 L274,324 C264,336 256,340 256,340 C256,340 248,336 238,324 Z" fill="#111827" stroke="#1e293b" stroke-width="2"/>
+                  <path d="M242,286 L256,306 L270,286 L270,298 L256,318 L242,298 Z" fill="#ffffff"/>
+                  <!-- Banner -->
+                  <path d="M206,334 Q256,354 306,334 L300,346 Q256,362 212,346 Z" fill="#eab308" stroke="#854d0e" stroke-width="1.2"/>
+                  <text x="256" y="347" text-anchor="middle" fill="#111827" font-size="6.4" font-weight="800">UNITY AND FAITH PEACE AND PROGRESS</text>
+                </g>
+
+                <!-- Left Crest: THE GAMBIA -->
+                <g class="crest-node" filter="url(#crestShadow)" onclick="selectCountry('gambia')">
+                  <!-- Supporters -->
+                  <ellipse cx="166" cy="204" rx="18" ry="28" fill="#b45309" stroke="#451a03" stroke-width="1.5"/>
+                  <ellipse cx="244" cy="204" rx="18" ry="28" fill="#b45309" stroke="#451a03" stroke-width="1.5"/>
+                  <!-- Shield -->
+                  <path d="M180,178 L230,178 L226,216 C216,228 205,232 205,232 C205,232 194,228 184,216 Z" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
+                  <line x1="191" y1="188" x2="219" y2="216" stroke="#facc15" stroke-width="4.5"/>
+                  <line x1="219" y1="188" x2="191" y2="216" stroke="#facc15" stroke-width="4.5"/>
+                  <!-- Banner -->
+                  <path d="M156,224 Q205,244 254,224 L248,236 Q205,252 162,236 Z" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+                  <text x="205" y="237" text-anchor="middle" fill="#0f172a" font-size="7" font-weight="800">PROGRESS PEACE PROSPERITY</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Info Toast / Country Bar (Interactive Mode) -->
+        <div id="countryInfoBar" class="mode-badge relative z-10 mx-5 mb-2 px-3 py-1.5 rounded bg-white/85 border border-slate-300 text-[12px] text-slate-800 flex flex-wrap items-center justify-between gap-2 backdrop-blur-sm">
+          <span id="countryInfoText">Click any member flag or coat of arms to inspect WAEC CASS regional notes.</span>
+          <button type="button" onclick="openModal('student-subjects')" class="text-blue-700 font-semibold hover:underline">
+            Open CASS Entry &rarr;
+          </button>
+        </div>
+
+        <!-- Bottom Status Bar (Exact Replica Text) -->
+        <footer class="relative z-10 bg-white/95 border-t border-[#cbd5e1] px-3 py-1 text-[12px] text-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div id="statusBarText">
+            Status ::- For Candidates from 2021/2022 Academic Session
+          </div>
+          <div class="text-[11px] text-slate-500">
+            <span id="statusRightText">New Installation Detected • Setup Required</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Toggleable Windows 11 Taskbar -->
+    <div id="winTaskbar" class="win11-taskbar h-[48px] px-3 flex items-center justify-between shrink-0 select-none">
+      <div class="flex items-center gap-2 text-[11px] text-slate-700 hidden sm:flex">
+        <button type="button" onclick="toggleTaskbar()" class="px-2 py-1 rounded hover:bg-white/70 text-slate-600" title="Hide Taskbar">
+          Hide Bar
+        </button>
+      </div>
+
+      <!-- Centered App Icons -->
+      <div class="flex items-center gap-1.5 mx-auto">
+        <div class="task-icon" title="Start" onclick="showStatusBanner('Windows 11 Start menu (replica)')">
+          <svg viewBox="0 0 24 24" class="w-5 h-5">
+            <rect x="2" y="2" width="9.2" height="9.2" rx="1" fill="#0078d4"/>
+            <rect x="12.8" y="2" width="9.2" height="9.2" rx="1" fill="#0078d4"/>
+            <rect x="2" y="12.8" width="9.2" height="9.2" rx="1" fill="#0078d4"/>
+            <rect x="12.8" y="12.8" width="9.2" height="9.2" rx="1" fill="#0078d4"/>
+          </svg>
+        </div>
+        <div class="task-icon" title="Search">🔍</div>
+        <div class="task-icon" title="Task View">⧉</div>
+        <div class="task-icon" title="File Explorer">📁</div>
+        <div class="task-icon" title="Edge">🌐</div>
+        <div class="task-icon" title="Store">🛍️</div>
+        <div class="task-icon" title="Terminal">&gt;_</div>
+        <div class="task-icon" title="Settings">⚙️</div>
+        <div class="task-icon active" title="WAEC CASS Offline">
+          <svg viewBox="0 0 24 24" class="w-5 h-5">
+            <polygon points="12,1 14.5,8 22,5 17.5,11 23,15 16,16.5 18.5,23 12,18.5 5.5,23 8,16.5 1,15 6.5,11 2,5 9.5,8" fill="#facc15" stroke="#1e3a8a" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- System Tray Clock -->
+      <div class="flex items-center gap-2.5 text-[11px] text-slate-800">
+        <span class="hidden md:inline">^</span>
+        <span>🔊</span>
+        <div id="clockDisplay" class="text-right leading-tight font-medium">
+          <div>2:39 PM</div>
+          <div>12/25/2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Restore Taskbar Pill (when hidden) -->
+  <button id="restoreTaskbarBtn" type="button" onclick="toggleTaskbar()" class="hidden fixed bottom-3 right-3 z-50 px-3 py-1.5 rounded-full bg-slate-900/85 text-white text-xs shadow-lg hover:bg-slate-800">
+    Show Taskbar
+  </button>
+
+  <!-- Sequential First-Run Setup Wizard Overlay -->
+  <div id="wizardOverlay" class="hidden fixed inset-0 z-40 flex items-center justify-center p-3 pointer-events-auto" style="top: 30px; bottom: 48px;">
+
+    <!-- STEP 1: Restore from Previous Backup -->
+    <div id="step1Modal" class="hidden win-dialog bg-white w-full max-w-[460px] p-0 overflow-hidden">
+      <div class="p-5 pb-4">
+        <div class="flex items-start gap-4">
+          <!-- Speech/Document Icon -->
+          <svg class="w-11 h-11 shrink-0 mt-0.5" viewBox="0 0 48 48" fill="none">
+            <path d="M8 10h26v19H21l-7 7v-7H8V10z" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="13" y1="16" x2="29" y2="16" stroke="#1e293b" stroke-width="2"/>
+            <line x1="13" y1="21" x2="25" y2="21" stroke="#1e293b" stroke-width="2"/>
+            <path d="M34 16h6v18h-4v5l-5-5H24" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+          </svg>
+          <div>
+            <h3 class="text-[14px] font-bold text-[#c2591a] leading-tight">::Restore from Previous Backup...</h3>
+            <p class="text-[12px] italic text-slate-700 mt-0.5">Please read the information provided and respond accordingly</p>
+          </div>
+        </div>
+        <div class="mt-4 text-[12px] text-slate-800 leading-relaxed space-y-2">
+          <p>
+            The system has detected a new installation of the WAEC CASS Offline.
+            <strong>NOTE:</strong> You can restore from a backup if you had made a backup of your previous school data.
+          </p>
+          <p class="pt-1">Do you wish to restore from your previous backup?</p>
+        </div>
+        <div class="mt-5 flex items-center justify-end gap-2">
+          <button type="button" class="win-classic-btn" onclick="handleRestoreBackup()">Yes (Continue)</button>
+          <button type="button" class="win-classic-btn text-[#991b1b]" onclick="goToWizardStep(2)">No, Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: Create New User (with overlaid Step 3 & Step 4) -->
+    <div id="step2Wrapper" class="hidden relative w-full max-w-[590px]">
+      <div id="step2Modal" class="win-dialog bg-white overflow-hidden transition-opacity duration-150">
+        <!-- Teal Title Bar -->
+        <div class="bg-[#008080] text-white text-[12px] font-semibold px-3 py-1.5 flex items-center justify-between">
+          <span>::Create New User::</span>
+          <button type="button" class="text-white/90 hover:text-white px-1" onclick="skipToDashboard()">&#10005;</button>
+        </div>
+
+        <div class="p-6 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+          <!-- Left User Avatar with Blue Collared Shirt & Lanyard -->
+          <div class="shrink-0 flex flex-col items-center">
+            <svg class="w-32 h-36" viewBox="0 0 120 140" fill="none">
+              <!-- Head -->
+              <ellipse cx="60" cy="40" rx="22" ry="26" fill="#d6a57a" stroke="#785233" stroke-width="1.5"/>
+              <!-- Hair -->
+              <path d="M38 38 C36 16, 52 10, 66 12 C80 14, 84 26, 82 38 C76 26, 46 24, 38 38 Z" fill="#4b5563"/>
+              <!-- Neck -->
+              <rect x="52" y="62" width="16" height="14" fill="#c79569"/>
+              <!-- Shoulders / Blue Shirt -->
+              <path d="M18 118 C18 82, 38 72, 60 72 C82 72, 102 82, 102 118 Z" fill="#2563eb" stroke="#1e40af" stroke-width="1.5"/>
+              <!-- Collar -->
+              <path d="M46 73 L60 88 L74 73 L68 69 L60 80 L52 69 Z" fill="#93c5fd"/>
+              <!-- Lanyard Strap -->
+              <path d="M46 74 L58 112 L74 74" fill="none" stroke="#1e3a8a" stroke-width="3.2"/>
+              <!-- ID Badge -->
+              <rect x="44" y="108" width="22" height="26" rx="2" fill="#f8fafc" stroke="#334155" stroke-width="1.5" transform="rotate(-12 55 121)"/>
+              <rect x="48" y="114" width="14" height="6" fill="#60a5fa" transform="rotate(-12 55 121)"/>
+            </svg>
+          </div>
+
+          <!-- Right Form -->
+          <div class="flex-1 w-full">
+            <div class="flex items-start gap-3 mb-5">
+              <!-- Database/User Icon -->
+              <svg class="w-9 h-9 shrink-0" viewBox="0 0 36 36" fill="none">
+                <ellipse cx="16" cy="10" rx="10" ry="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+                <path d="M6 10v14c0 2.2 4.5 4 10 4s10-1.8 10-4V10" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+                <path d="M26 20v10m-4-4l4 4 4-4" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <h3 class="text-[15px] font-semibold text-[#008080]">Manage User Account</h3>
+                <p class="text-[11.5px] italic text-slate-600">Ensure you use easy to remember user login details</p>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-[12px]">
+              <div class="grid grid-cols-[110px_1fr] items-center gap-2">
+                <label for="wizUsername" class="text-right text-slate-800">User Name:</label>
+                <input id="wizUsername" type="text" class="win-input w-full" placeholder="e.g. GEMKROOK" value="GEMKROOK" />
+              </div>
+              <div class="grid grid-cols-[110px_1fr] items-center gap-2">
+                <label for="wizPassword" class="text-right text-slate-800">Password:</label>
+                <input id="wizPassword" type="password" class="win-input w-full" value="••••••" />
+              </div>
+              <div class="grid grid-cols-[110px_1fr] items-center gap-2">
+                <label for="wizConfirmPassword" class="text-right text-slate-800">Confirm Password:</label>
+                <input id="wizConfirmPassword" type="password" class="win-input w-full" value="••••••" />
+              </div>
+              <p id="userFormError" class="hidden text-[11px] text-red-600 text-right font-medium"></p>
+
+              <div class="pt-3 flex items-center justify-end gap-2">
+                <button type="button" class="win-classic-btn font-semibold" onclick="validateAndEnquireUser()">Create User</button>
+                <button type="button" class="win-classic-btn" onclick="skipToDashboard()">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Enquiry Confirmation (Overlaid on Step 2) -->
+      <div id="step3Overlay" class="hidden absolute inset-0 flex items-center justify-center p-4">
+        <div class="win-dialog bg-white w-full max-w-[400px] border-[#008080] overflow-hidden">
+          <div class="h-1 bg-[#008080]"></div>
+          <div class="p-5">
+            <div class="flex items-start gap-3">
+              <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none">
+                <path d="M6 8h22v15H17l-6 6v-6H6V8z" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+                <line x1="10" y1="13" x2="24" y2="13" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="10" y1="17" x2="20" y2="17" stroke="#1e293b" stroke-width="1.8"/>
+              </svg>
+              <div>
+                <h4 class="text-[14px] font-bold text-[#c2591a]">::Enquiry::</h4>
+                <p class="text-[11.5px] italic text-slate-600">Please read the information provided and respond accordingly</p>
+              </div>
+            </div>
+            <p class="mt-4 text-[12px] text-slate-800 leading-relaxed">
+              You are about to create a New User.<br/>Please Confirm
+            </p>
+            <div class="mt-5 flex items-center justify-end gap-2">
+              <button type="button" class="win-classic-btn" onclick="goToWizardStep(4)">Yes (Continue)</button>
+              <button type="button" class="win-classic-btn text-[#991b1b]" onclick="goToWizardStep(2)">No, Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Success Dialog (Overlaid on Step 2) -->
+      <div id="step4Overlay" class="hidden absolute inset-0 flex items-center justify-center p-4">
+        <div class="win-dialog bg-white w-full max-w-[390px] overflow-hidden">
+          <div class="h-1.5 bg-[#7f1d1d]"></div>
+          <div class="p-5">
+            <div class="flex items-center gap-2.5">
+              <!-- Small Red Ribbon/Badge Icon -->
+              <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="9" r="6" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+                <path d="M9 14l-2 8 5-3 5 3-2-8" fill="#b91c1c"/>
+              </svg>
+              <h4 class="text-[13px] font-bold text-[#7f1d1d]">::Success::</h4>
+            </div>
+            <p class="mt-4 text-[13px] font-bold text-slate-900">User Successfully Created</p>
+            <div class="mt-5 flex items-center justify-end">
+              <button type="button" class="win-classic-btn font-semibold" onclick="completeUserCreation()">Ok</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: School Registration Info Alert -->
+    <div id="step5Modal" class="hidden win-dialog bg-white w-full max-w-[390px] overflow-hidden">
+      <div class="bg-white border-b border-slate-200 px-3 py-1.5 flex items-center justify-between text-[12px] text-slate-800">
+        <span>School Registration</span>
+        <button type="button" class="text-slate-500 hover:text-slate-900 px-1" onclick="goToWizardStep(6)">&#10005;</button>
+      </div>
+      <div class="p-5 flex items-start gap-3.5">
+        <!-- Blue Info Circle -->
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="16" fill="#0078d7"/>
+          <rect x="16.2" y="15" width="3.6" height="12" rx="1" fill="#ffffff"/>
+          <circle cx="18" cy="10.2" r="2.1" fill="#ffffff"/>
+        </svg>
+        <p class="text-[12px] text-slate-800 leading-relaxed pt-0.5">
+          No School is available for Registration.<br/>
+          Please register a school and set a default school from the Administration menu
+        </p>
+      </div>
+      <div class="bg-[#f0f0f0] border-t border-slate-200 px-4 py-2.5 flex justify-end">
+        <button type="button" class="win-classic-btn" onclick="goToWizardStep(6)">OK</button>
+      </div>
+    </div>
+
+    <!-- STEP 6: School Configuration (Cascading Dropdowns) -->
+    <div id="step6Modal" class="hidden win-dialog bg-white w-full max-w-[680px] overflow-hidden">
+      <div class="bg-white border-b border-slate-300 px-3 py-1.5 flex items-center justify-between text-[12px] text-slate-800">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 32 32"><polygon points="16,1 19,10 29,6 23,14 31,19 21,21 25,30 16,24 7,30 11,21 1,19 9,14 3,6 13,10" fill="#facc15" stroke="#1e3a8a" stroke-width="1.5"/></svg>
+          <span>School Configuration</span>
+        </div>
+        <div class="flex items-center gap-3 text-slate-500">
+          <span>&#8211;</span>
+          <span>&#9744;</span>
+          <button type="button" class="hover:text-red-600" onclick="skipToDashboard()">&#10005;</button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+        <!-- Left Dynamic Emblem -->
+        <div class="w-[155px] shrink-0 flex flex-col items-center justify-center pt-6">
+          <div id="configEmblemBox" class="w-36 h-36 flex items-center justify-center"></div>
+          <span id="configEmblemLabel" class="text-[11px] text-slate-500 mt-2 font-medium text-center">WAEC Council</span>
+        </div>
+
+        <!-- Right Groupbox Form -->
+        <form id="schoolConfigForm" class="flex-1 w-full">
+          <fieldset class="win-fieldset space-y-2 text-[12px]">
+            <legend>School Configuration</legend>
+
+            <div class="grid grid-cols-[145px_1fr] items-center gap-2">
+              <label for="cfgCountry"><span class="text-red-600">*</span> Country</label>
+              <select id="cfgCountry" class="win-input w-full" onchange="onCountryChange()">
+                <option value="">(select)</option>
+                <option value="GHANA">GHANA</option>
+                <option value="LIBERIA">LIBERIA</option>
+                <option value="NIGERIA">NIGERIA</option>
+                <option value="SIERRA LEONE">SIERRA LEONE</option>
+                <option value="THE GAMBIA">THE GAMBIA</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-[145px_1fr] items-center gap-2">
+              <label id="cfgStateLabel" for="cfgState">State/Region</label>
+              <select id="cfgState" class="win-input w-full" onchange="onStateChange()">
+                <option value="">(select)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-[145px_1fr] items-center gap-2">
+              <label id="cfgLgaLabel" for="cfgLga">Local Government/District</label>
+              <select id="cfgLga" class="win-input w-full" onchange="onLgaChange()">
+                <option value="">(select)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-[145px_1fr] items-center gap-2">
+              <label for="cfgSchool"><span class="text-red-600">*</span> School Name</label>
+              <select id="cfgSchool" class="win-input w-full">
+                <option value="">(select)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-[145px_1fr] items-center gap-2">
+              <label for="cfgAddress"><span class="text-red-600">*</span> School Address</label>
+              <input id="cfgAddress" type="text" class="win-input w-full" placeholder="e.g. Gembu, Sardauna LGA" />
+            </div>
+
+            <div class="grid grid-cols-[145px_1fr] items-center gap-2">
+              <label for="cfgLocation"><span class="text-red-600">*</span> Location</label>
+              <input id="cfgLocation" type="text" class="win-input w-full" placeholder="e.g. GEMBU" />
+            </div>
+
+            <div class="grid grid-cols-[145px_1fr] items-start gap-2">
+              <label for="cfgPhone" class="pt-1"><span class="text-red-600">*</span> Phone Number</label>
+              <div>
+                <div class="flex items-center gap-1">
+                  <input id="cfgPhoneCode" type="text" readonly class="win-input w-14 text-center" value="+234" />
+                  <span>-</span>
+                  <input id="cfgPhone" type="text" class="win-input flex-1" placeholder="8012345678" />
+                </div>
+                <div id="cfgPhoneHint" class="text-[10.5px] italic text-slate-600 mt-0.5">Example: (select country)</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-[145px_1fr] items-center gap-2">
+              <label for="cfgEmail"><span class="text-red-600">*</span> Valid Email Address</label>
+              <input id="cfgEmail" type="email" class="win-input w-full" placeholder="school@example.com" />
+            </div>
+
+            <div class="grid grid-cols-[145px_1fr] items-center gap-2">
+              <label for="cfgUsername"><span class="text-red-600">*</span> User Name</label>
+              <input id="cfgUsername" type="text" readonly class="win-input w-full font-medium" value="GEMKROOK" />
+            </div>
+
+            <div class="grid grid-cols-[145px_1fr] items-center gap-2">
+              <label for="cfgContact"><span class="text-red-600">*</span> Contact Name</label>
+              <input id="cfgContact" type="text" class="win-input w-full" placeholder="Principal / CASS Officer Name" />
+            </div>
+
+            <p id="cfgError" class="hidden text-[11px] text-red-600 font-semibold text-right"></p>
+
+            <div class="pt-2 flex flex-col items-end gap-1.5">
+              <div class="flex items-center gap-2">
+                <button type="submit" class="win-classic-btn font-semibold">Submit</button>
+                <button type="button" class="win-classic-btn" onclick="skipToDashboard()">Close</button>
+              </div>
+              <div class="text-[11px] text-red-600 font-medium">* Marked Fields Are Compulsory</div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Modal Drawer -->
+  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-md border border-slate-400 shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-2.5 bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white">
+        <h2 id="modalTitle" class="text-sm font-semibold tracking-wide">CASS Module</h2>
+        <button type="button" onclick="closeModal()" class="text-white/90 hover:text-white text-lg leading-none px-1.5">&times;</button>
+      </div>
+      <div id="modalBody" class="p-4 sm:p-5 overflow-y-auto flex-1 text-sm text-slate-700 space-y-4"></div>
+      <div class="px-4 py-2.5 bg-slate-100 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeModal()" class="px-3.5 py-1.5 rounded border border-slate-300 bg-white text-slate-700 text-xs font-medium hover:bg-slate-50">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic Desktop Menu Dialog Overlays -->
+  <div id="classicMenuOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3" style="top: 30px; bottom: 48px;">
+
+    <!-- 1. File > Change Password (Manage User Account) -->
+    <div id="changePwdModal" class="hidden win-dialog bg-white w-full max-w-[590px] overflow-hidden">
+      <div class="h-1.5 bg-[#008080]"></div>
+      <div class="p-6 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+        <div class="shrink-0 flex flex-col items-center">
+          <svg class="w-32 h-36" viewBox="0 0 120 140" fill="none">
+            <ellipse cx="60" cy="40" rx="22" ry="26" fill="#d6a57a" stroke="#785233" stroke-width="1.5"/>
+            <path d="M38 38 C36 16, 52 10, 66 12 C80 14, 84 26, 82 38 C76 26, 46 24, 38 38 Z" fill="#4b5563"/>
+            <rect x="52" y="62" width="16" height="14" fill="#c79569"/>
+            <path d="M18 118 C18 82, 38 72, 60 72 C82 72, 102 82, 102 118 Z" fill="#2563eb" stroke="#1e40af" stroke-width="1.5"/>
+            <path d="M46 73 L60 88 L74 73 L68 69 L60 80 L52 69 Z" fill="#93c5fd"/>
+            <path d="M46 74 L58 112 L74 74" fill="none" stroke="#1e3a8a" stroke-width="3.2"/>
+            <rect x="44" y="108" width="22" height="26" rx="2" fill="#f8fafc" stroke="#334155" stroke-width="1.5" transform="rotate(-12 55 121)"/>
+            <rect x="48" y="114" width="14" height="6" fill="#60a5fa" transform="rotate(-12 55 121)"/>
+          </svg>
+        </div>
+
+        <div class="flex-1 w-full">
+          <div class="flex items-start gap-3 mb-5">
+            <svg class="w-9 h-9 shrink-0" viewBox="0 0 36 36" fill="none">
+              <ellipse cx="16" cy="10" rx="10" ry="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+              <path d="M6 10v14c0 2.2 4.5 4 10 4s10-1.8 10-4V10" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+              <path d="M26 20v10m-4-4l4 4 4-4" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <h3 class="text-[15px] font-semibold text-[#008080]">Manage User Account</h3>
+              <p class="text-[11.5px] italic text-slate-600">Ensure you use easy to remember user login details</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-[12px]">
+            <div class="grid grid-cols-[110px_1fr] items-center gap-2">
+              <label for="chgPwdUser" class="text-right text-slate-800">User Name:</label>
+              <input id="chgPwdUser" type="text" readonly class="win-input w-full font-medium" value="GEMKROOK" />
+            </div>
+            <div class="grid grid-cols-[110px_1fr] items-center gap-2">
+              <label for="chgPwdOld" class="text-right text-slate-800">Old</label>
+              <input id="chgPwdOld" type="password" class="win-input w-full" />
+            </div>
+            <div class="grid grid-cols-[110px_1fr] items-center gap-2">
+              <label for="chgPwdNew" class="text-right text-slate-800">New</label>
+              <input id="chgPwdNew" type="password" class="win-input w-full" />
+            </div>
+            <div class="grid grid-cols-[110px_1fr] items-center gap-2">
+              <label for="chgPwdConfirm" class="text-right text-slate-800">Confirm New</label>
+              <input id="chgPwdConfirm" type="password" class="win-input w-full" />
+            </div>
+            <p id="chgPwdFeedback" class="hidden text-[11px] text-right font-semibold"></p>
+
+            <div class="pt-3 flex items-center justify-end gap-2">
+              <button type="button" class="win-classic-btn font-semibold border-2 border-black" onclick="submitPasswordChange()">Change</button>
+              <button type="button" class="win-classic-btn" onclick="closeClassicMenuOverlay()">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. File > Change System Date/Time (System Date Setting + Overlaid System Reset) -->
+    <div id="sysDateWrapper" class="hidden relative w-full max-w-[465px]">
+      <div id="sysDateModal" class="win-dialog bg-white overflow-hidden">
+        <div class="bg-white border-b border-slate-300 px-3 py-1.5 flex items-center justify-between text-[12px] text-slate-800">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 32 32"><polygon points="16,1 19,10 29,6 23,14 31,19 21,21 25,30 16,24 7,30 11,21 1,19 9,14 3,6 13,10" fill="#facc15" stroke="#1e3a8a" stroke-width="1.5"/></svg>
+            <span>System Date Setting</span>
+          </div>
+          <div class="flex items-center gap-3 text-slate-500">
+            <span>&#8211;</span>
+            <span>&#9744;</span>
+            <button type="button" class="hover:text-red-600" onclick="closeClassicMenuOverlay()">&#10005;</button>
+          </div>
+        </div>
+
+        <div class="p-4">
+          <div class="text-[12px] text-slate-800 mb-3">System/Session Date</div>
+          <div class="flex items-center gap-3">
+            <!-- Small Calendar Icon -->
+            <svg class="w-12 h-12 shrink-0" viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="10" width="36" height="32" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+              <rect x="6" y="10" width="36" height="9" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+              <line x1="15" y1="6" x2="15" y2="14" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="33" y1="6" x2="33" y2="14" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="13" y="24" width="6" height="6" fill="#0078d7"/>
+              <rect x="21" y="24" width="6" height="6" fill="#94a3b8"/>
+              <rect x="29" y="24" width="6" height="6" fill="#dc2626"/>
+              <rect x="13" y="32" width="6" height="6" fill="#94a3b8"/>
+              <rect x="21" y="32" width="6" height="6" fill="#94a3b8"/>
+            </svg>
+
+            <div class="flex-1 flex flex-col gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="sysDateInput" type="date" class="win-input flex-1 min-w-[155px]" value="2026-12-25" onchange="updateFormattedDateLabel()" />
+                <button type="button" class="win-classic-btn font-semibold whitespace-nowrap border-2 border-black" onclick="openSystemResetConfirm()">Change System Date</button>
+              </div>
+              <div id="sysDateFormatted" class="text-[11px] font-medium text-slate-700 bg-[#e8f0fe] border border-[#bfd4f2] px-2 py-0.5 rounded-sm">
+                Friday, December 25, 2026
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-4 text-[11.5px] font-semibold text-[#15803d] leading-snug">
+            This session date is used in carrying out the user's operations.
+            Changing this date will automatically affect the System Date.
+            Ensure you are working with the current date
+          </p>
+        </div>
+      </div>
+
+      <!-- Overlaid System Reset Confirmation Dialog -->
+      <div id="sysResetOverlay" class="hidden absolute inset-0 flex items-center justify-center p-2">
+        <div class="win-dialog bg-white w-full max-w-[420px] border-[#008080] overflow-hidden">
+          <div class="h-1 bg-[#008080]"></div>
+          <div class="p-5">
+            <div class="flex items-start gap-3">
+              <svg class="w-10 h-10 shrink-0" viewBox="0 0 40 40" fill="none">
+                <path d="M6 8h22v15H17l-6 6v-6H6V8z" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+                <line x1="10" y1="13" x2="24" y2="13" stroke="#1e293b" stroke-width="1.8"/>
+                <line x1="10" y1="17" x2="20" y2="17" stroke="#1e293b" stroke-width="1.8"/>
+              </svg>
+              <div>
+                <h4 class="text-[14px] font-bold text-[#c2591a]">System Reset</h4>
+                <p class="text-[11.5px] italic text-slate-700">Please read the information provided and respond accordingly</p>
+              </div>
+            </div>
+            <p class="mt-4 text-[12px] text-slate-900">Are you sure you want to Reset the System Dates and Time?</p>
+            <div class="mt-5 flex items-center justify-end gap-2">
+              <button type="button" class="win-classic-btn border-2 border-black" onclick="confirmSystemDateReset()">Yes (Continue)</button>
+              <button type="button" class="win-classic-btn text-[#991b1b]" onclick="closeSystemResetConfirm()">No, Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Register > Student and Subject Selection (Light Blue Alert Dialog) -->
+    <div id="subjectConfigAlertModal" class="hidden win-dialog bg-[#d0e8f7] border border-[#64748b] w-full max-w-[420px] p-5 shadow-2xl">
+      <p class="text-[13px] font-bold text-[#15803d] leading-snug">
+        Hello user, you are not running on the latest Program/Subject Configuration.
+        Please you need to connect to the internet, go to Administration menu and click
+        Update Centre Details, to update to the latest Curriculum, before you proceed
+        with students registration and CASS updates.
+      </p>
+      <div class="mt-5 flex justify-end">
+        <button type="button" class="win-classic-btn" onclick="closeClassicMenuOverlay()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic Windows Popup Calculator -->
+  <div id="calcPopup" class="hidden fixed top-24 right-6 z-50 win-dialog bg-[#f0f0f0] w-[248px] shadow-2xl border border-[#475569] rounded-sm overflow-hidden select-none">
+    <div class="bg-white border-b border-slate-300 px-2.5 py-1 flex items-center justify-between text-[12px] text-slate-800">
+      <span class="flex items-center gap-1.5 font-medium">&#128425; Calculator</span>
+      <button type="button" onclick="closeCalculator()" class="text-slate-500 hover:text-red-600 px-1">&#10005;</button>
+    </div>
+    <div class="p-2.5">
+      <input id="calcDisplay" type="text" readonly value="0" class="w-full text-right text-xl font-mono bg-white border border-slate-400 px-2 py-1.5 mb-2 text-slate-900" />
+      <div class="grid grid-cols-4 gap-1 text-[12px] font-semibold">
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 text-red-700" onclick="calcClear()">C</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2" onclick="calcBackspace()">&#9003;</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2" onclick="calcInput('%')">%</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2" onclick="calcInput('/')">&#247;</button>
+
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 bg-white" onclick="calcInput('7')">7</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 bg-white" onclick="calcInput('8')">8</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 bg-white" onclick="calcInput('9')">9</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2" onclick="calcInput('*')">&#215;</button>
+
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 bg-white" onclick="calcInput('4')">4</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 bg-white" onclick="calcInput('5')">5</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 bg-white" onclick="calcInput('6')">6</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2" onclick="calcInput('-')">&#8722;</button>
+
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 bg-white" onclick="calcInput('1')">1</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 bg-white" onclick="calcInput('2')">2</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 bg-white" onclick="calcInput('3')">3</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2" onclick="calcInput('+')">+</button>
+
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 bg-white col-span-2" onclick="calcInput('0')">0</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 bg-white" onclick="calcInput('.')">.</button>
+        <button type="button" class="win-classic-btn !min-w-0 !px-0 py-2 !bg-blue-600 !text-white !border-blue-700" onclick="calcEquals()">=</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Watermark Pattern Generation ---
+    (function buildWatermark() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+          <g transform="translate(120,120)">
+            <polygon points="0,-96 18,-48 68,-74 44,-24 96,-12 52,18 82,64 32,48 34,98 0,58 -34,98 -32,48 -82,64 -52,18 -96,-12 -44,-24 -68,-74 -18,-48" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+            <circle cx="0" cy="0" r="36" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+            <text x="0" y="10" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="28" font-weight="800" fill="#1e3a8a">WAEC</text>
+          </g>
+        </svg>`;
+      const layer = document.getElementById('watermarkLayer');
+      if (layer) {
+        layer.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+      }
+    })();
+
+    // --- Country Metadata ---
+    const COUNTRY_DATA = {
+      waec: { name: 'WAEC Headquarters', note: 'West African Examinations Council — Continuous Assessment & Standardization (CASS) Portal.' },
+      gambia: { name: 'The Gambia', note: 'WAEC Member State — Progress, Peace, Prosperity. Offline CASS templates validated annually.' },
+      ghana: { name: 'Ghana', note: 'WAEC Member State — Freedom and Justice. Supports SBA/CASS continuous score aggregation.' },
+      liberia: { name: 'Liberia', note: 'WAEC Member State — Republic of Liberia. Candidate subject registration & CA capture.' },
+      nigeria: { name: 'Nigeria', note: 'WAEC Member State — Center 4351113 (Baptist Academy, Gembu). 3-year CA1/CA2/CA3 tracking.' },
+      sierraleone: { name: 'Sierra Leone', note: 'WAEC Member State — Unity, Freedom, Justice. Standardized school-based assessment.' }
+    };
+
+    function selectCountry(key) {
+      const info = COUNTRY_DATA[key];
+      if (!info) return;
+      document.getElementById('countryInfoText').innerHTML =
+        `<strong>${info.name}:</strong> ${info.note}`;
+    }
+
+    // --- LocalStorage Sample Data ---
+    const STORAGE_KEY = 'waec_cass_offline_records_v2';
+    const USERS_KEY = 'waec_cass_users_v1';
+    const SESSION_KEY = 'waec_cass_session_v1';
+
+    const CORE_SUBJECTS = [
+      'English Language',
+      'Mathematics',
+      'Civic Education',
+      'Biology',
+      'Physics',
+      'Chemistry'
+    ];
+
+    const defaultRecords = [
+      { id: '4351113001', name: 'Amina Bello', subject: 'English Language', y1: 68, y2: 72, y3: 75 },
+      { id: '4351113001', name: 'Amina Bello', subject: 'Mathematics', y1: 74, y2: 78, y3: 81 },
+      { id: '4351113001', name: 'Amina Bello', subject: 'Civic Education', y1: 80, y2: 82, y3: 79 },
+      { id: '4351113001', name: 'Amina Bello', subject: 'Biology', y1: 70, y2: 73, y3: 77 },
+      { id: '4351113002', name: 'Samuel Danjuma', subject: 'English Language', y1: 64, y2: 67, y3: 71 },
+      { id: '4351113002', name: 'Samuel Danjuma', subject: 'Mathematics', y1: 79, y2: 84, y3: 88 },
+      { id: '4351113002', name: 'Samuel Danjuma', subject: 'Physics', y1: 75, y2: 78, y3: 82 },
+      { id: '4351113002', name: 'Samuel Danjuma', subject: 'Chemistry', y1: 71, y2: 74, y3: 76 },
+      { id: '4351113003', name: 'Grace Yohanna', subject: 'English Language', y1: 82, y2: 85, y3: 84 },
+      { id: '4351113003', name: 'Grace Yohanna', subject: 'Mathematics', y1: 72, y2: 75, y3: 79 },
+      { id: '4351113003', name: 'Grace Yohanna', subject: 'Biology', y1: 86, y2: 88, y3: 90 },
+      { id: '4351113003', name: 'Grace Yohanna', subject: 'Civic Education', y1: 77, y2: 80, y3: 83 },
+      { id: '4351113004', name: 'Ibrahim Musa', subject: 'English Language', y1: 60, y2: 63, y3: 66 },
+      { id: '4351113004', name: 'Ibrahim Musa', subject: 'Mathematics', y1: 69, y2: 71, y3: 74 },
+      { id: '4351113004', name: 'Ibrahim Musa', subject: 'Physics', y1: 65, y2: 68, y3: 72 },
+      { id: '4351113004', name: 'Ibrahim Musa', subject: 'Chemistry', y1: 62, y2: 66, y3: 70 },
+      { id: '4351113005', name: 'Chidinma Okafor', subject: 'English Language', y1: 78, y2: 81, y3: 85 },
+      { id: '4351113005', name: 'Chidinma Okafor', subject: 'Mathematics', y1: 76, y2: 79, y3: 83 },
+      { id: '4351113005', name: 'Chidinma Okafor', subject: 'Biology', y1: 81, y2: 84, y3: 86 },
+      { id: '4351113005', name: 'Chidinma Okafor', subject: 'Civic Education', y1: 85, y2: 87, y3: 89 },
+      { id: '4351113006', name: 'Daniel Yakubu', subject: 'English Language', y1: 58, y2: 62, y3: 65 },
+      { id: '4351113006', name: 'Daniel Yakubu', subject: 'Mathematics', y1: 66, y2: 68, y3: 71 },
+      { id: '4351113006', name: 'Daniel Yakubu', subject: 'Physics', y1: 64, y2: 69, y3: 73 },
+      { id: '4351113006', name: 'Daniel Yakubu', subject: 'Chemistry', y1: 60, y2: 65, y3: 68 },
+      { id: '4351113007', name: 'Hauwa Sani', subject: 'English Language', y1: 73, y2: 75, y3: 79 },
+      { id: '4351113007', name: 'Hauwa Sani', subject: 'Mathematics', y1: 70, y2: 74, y3: 77 },
+      { id: '4351113007', name: 'Hauwa Sani', subject: 'Biology', y1: 78, y2: 80, y3: 82 },
+      { id: '4351113007', name: 'Hauwa Sani', subject: 'Civic Education', y1: 81, y2: 83, y3: 85 }
+    ];
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultRecords));
+          return [...defaultRecords];
+        }
+        return JSON.parse(raw);
+      } catch (err) {
+        return [...defaultRecords];
+      }
+    }
+
+    function saveRecords(records) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (err) {
+        // Ignore quota errors in restricted environments
+      }
+      updateRecordSummary();
+    }
+
+    function getUniqueCandidates(records) {
+      const map = new Map();
+      records.forEach(r => {
+        if (!map.has(r.id)) map.set(r.id, r.name);
+      });
+      return Array.from(map.entries()).map(([id, name]) => ({ id, name }));
+    }
+
+    function loadUsers() {
+      try {
+        const raw = localStorage.getItem(USERS_KEY);
+        if (!raw) {
+          const initial = [{ username: 'GEMKROOK', role: 'Administrator', status: 'Active' }];
+          localStorage.setItem(USERS_KEY, JSON.stringify(initial));
+          return initial;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return [{ username: 'GEMKROOK', role: 'Administrator', status: 'Active' }];
+      }
+    }
+
+    function saveUsers(users) {
+      try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {}
+    }
+
+    function updateRecordSummary() {
+      const records = loadRecords();
+      const candidates = getUniqueCandidates(records);
+      const el = document.getElementById('recordSummaryText');
+      if (el) {
+        el.textContent = `Baptist Academy, Gembu • ${candidates.length} Candidates (${records.length} Subject Entries)`;
+      }
+    }
+
+    // --- Ribbon Tabs & Icons ---
+    const RIBBON_TABS = {
+      Registration: [
+        {
+          title: 'Registration',
+          items: [
+            { label: 'School Details', action: 'school', icon: 'school' },
+            { label: 'Student and\nSubjects_Selection', action: 'student-subjects', icon: 'checklist' },
+            { label: 'Edit\nRegistration', action: 'edit-reg', icon: 'users' }
+          ]
+        },
+        {
+          title: 'CASS Capture',
+          items: [
+            { label: 'Subject\nBasis', action: 'subject-basis', icon: 'subject' },
+            { label: 'Candidate\nBasis', action: 'candidate-basis', icon: 'candidate' },
+            { label: 'Edit CASS', action: 'edit-cass', icon: 'edit-cass' }
+          ]
+        },
+        {
+          title: 'Log Out | Quit',
+          items: [
+            { label: 'Log Out', action: 'logout', icon: 'logout' },
+            { label: 'Close', action: 'close', icon: 'close' }
+          ]
+        }
+      ],
+      Administration: [
+        {
+          title: 'Centre & Curriculum',
+          items: [
+            { label: 'Update Centre\nDetails', action: 'admin-update-centre', icon: 'school' },
+            { label: 'Academic\nSession', action: 'admin-session-setup', icon: 'checklist' }
+          ]
+        },
+        {
+          title: 'Database & Users',
+          items: [
+            { label: 'Backup\nDatabase', action: 'admin-backup', icon: 'checklist' },
+            { label: 'Restore\nDatabase', action: 'admin-restore', icon: 'logout' },
+            { label: 'Manage\nUsers', action: 'admin-manage-users', icon: 'users' }
+          ]
+        }
+      ],
+      Reports: [
+        {
+          title: 'CASS Reports',
+          items: [
+            { label: 'Registration\nSummary', action: 'report-reg-summary', icon: 'users' },
+            { label: 'Subject\nScore Sheet', action: 'subject-basis', icon: 'subject' },
+            { label: 'Candidate\nScore Sheet', action: 'candidate-basis', icon: 'candidate' }
+          ]
+        },
+        {
+          title: 'Output',
+          items: [
+            { label: 'Export CSV /\nPrint', action: 'report-export-print', icon: 'edit-cass' }
+          ]
+        }
+      ],
+      Help: [
+        {
+          title: 'Utilities & Support',
+          items: [
+            { label: 'Validate\nCASS', action: 'tools-validate', icon: 'checklist' },
+            { label: 'System\nCalculator', action: 'tools-calc', icon: 'edit-cass' },
+            { label: 'Sync Status\nCheck', action: 'tools-sync', icon: 'school' }
+          ]
+        }
+      ]
+    };
+
+    function renderRibbonIcon(type) {
+      switch (type) {
+        case 'school':
+          return `<svg class="w-8 h-8" viewBox="0 0 36 36"><path d="M4 11 L14 7 L18 11 L18 29 L4 29 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/><circle cx="24" cy="21" r="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><line x1="29" y1="26" x2="34" y2="31" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+        case 'checklist':
+          return `<svg class="w-8 h-8" viewBox="0 0 36 36"><rect x="7" y="5" width="22" height="27" rx="2" fill="#fff" stroke="#475569" stroke-width="1.8"/><rect x="13" y="2.5" width="10" height="5" rx="1" fill="#f59e0b"/><path d="M11 14 l2 2 l4 -4" fill="none" stroke="#16a34a" stroke-width="2"/><line x1="20" y1="14" x2="25" y2="14" stroke="#64748b" stroke-width="2"/><path d="M11 22 l2 2 l4 -4" fill="none" stroke="#16a34a" stroke-width="2"/><line x1="20" y1="22" x2="25" y2="22" stroke="#64748b" stroke-width="2"/></svg>`;
+        case 'users':
+          return `<svg class="w-8 h-8" viewBox="0 0 36 36"><circle cx="14" cy="12" r="5" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/><path d="M6 29 C6 22 22 22 22 29 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><circle cx="25" cy="15" r="4" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/><path d="M19 29 C19 24 32 24 32 29 Z" fill="#4ade80" stroke="#166534" stroke-width="1.5"/></svg>`;
+        case 'subject':
+          return `<svg class="w-8 h-8" viewBox="0 0 36 36"><rect x="5" y="5" width="20" height="27" rx="2" fill="#fff" stroke="#475569" stroke-width="1.8"/><path d="M9 13 l2 2 l3 -3 M9 21 l2 2 l3 -3" fill="none" stroke="#dc2626" stroke-width="2"/><path d="M31 7 L19 21 L18 26 L23 25 L34 11 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.2"/></svg>`;
+        case 'candidate':
+          return `<svg class="w-8 h-8" viewBox="0 0 36 36"><rect x="5" y="6" width="18" height="25" rx="2" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/><circle cx="14" cy="15" r="4" fill="#f59e0b"/><path d="M9 26 C9 21 19 21 19 26 Z" fill="#2563eb"/><circle cx="27" cy="18" r="4" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/><path d="M22 30 C22 25 32 25 32 30 Z" fill="#22c55e"/></svg>`;
+        case 'edit-cass':
+          return `<svg class="w-8 h-8" viewBox="0 0 36 36"><rect x="4" y="6" width="24" height="22" rx="2" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/><rect x="8" y="11" width="7" height="5" fill="#93c5fd"/><line x1="17" y1="12" x2="25" y2="12" stroke="#475569" stroke-width="2"/><line x1="17" y1="17" x2="24" y2="17" stroke="#475569" stroke-width="2"/><path d="M33 13 L21 27 L19 32 L24 31 L36 17 Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/></svg>`;
+        case 'logout':
+          return `<svg class="w-8 h-8" viewBox="0 0 36 36"><path d="M6 8 L17 5 L17 31 L6 28 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><path d="M17 9 L30 9 L30 27 L17 27 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.6"/></svg>`;
+        case 'close':
+        default:
+          return `<svg class="w-8 h-8" viewBox="0 0 36 36"><ellipse cx="18" cy="22" rx="13" ry="8" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/><ellipse cx="18" cy="15" rx="11" ry="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/><text x="18" y="18" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="800">CLOSE</text></svg>`;
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.ribbon-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      const panel = document.getElementById('ribbonPanel');
+      const groups = RIBBON_TABS[tabName] || RIBBON_TABS.Registration;
+
+      panel.innerHTML = groups.map(group => `
+        <div class="ribbon-group">
+          <div class="flex items-start gap-1">
+            ${group.items.map(item => `
+              <button type="button" class="ribbon-cmd" onclick="openModal('${item.action}')">
+                ${renderRibbonIcon(item.icon)}
+                <span class="text-[10.5px] leading-[1.15] text-slate-800 text-center mt-1 whitespace-pre-line">${item.label}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1 px-1">
+            <span>${group.title}</span>
+            <span class="text-[9px] ml-2">▾</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- Modal Workflows ---
+    function openModal(action) {
+      if (action === 'admin-update-centre') { openAdminModal('update-centre'); return; }
+      if (action === 'admin-backup') { backupDatabase(); return; }
+      if (action === 'admin-restore') { triggerRestoreDatabase(); return; }
+      if (action === 'admin-manage-users') { openAdminModal('manage-users'); return; }
+      if (action === 'admin-session-setup') { openAdminModal('session-setup'); return; }
+      if (action === 'report-reg-summary') { openReportModal('reg-summary'); return; }
+      if (action === 'report-export-print') { openReportModal('export-print'); return; }
+      if (action === 'tools-validate') { validateAllCassEntries(); return; }
+      if (action === 'tools-calc') { openCalculator(); return; }
+      if (action === 'tools-sync') { openAdminModal('sync-status'); return; }
+
+      const backdrop = document.getElementById('modalBackdrop');
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl = document.getElementById('modalBody');
+      const records = loadRecords();
+
+      if (action === 'school') {
+        titleEl.textContent = 'School Details — Center 4351113';
+        bodyEl.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Center Number</label><input class="w-full border rounded px-2.5 py-1.5 text-sm bg-slate-50" value="4351113" readonly/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Academic Session</label><input class="w-full border rounded px-2.5 py-1.5 text-sm bg-slate-50" value="${localStorage.getItem(SESSION_KEY) || '2019 / 2020'}" readonly/></div>
+            <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1">School Name</label><input class="w-full border rounded px-2.5 py-1.5 text-sm" value="BAPTIST ACADEMY, GEMBU"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">LGA / Town</label><input class="w-full border rounded px-2.5 py-1.5 text-sm" value="GEMBU (SARDAUNA)"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Operator</label><input class="w-full border rounded px-2.5 py-1.5 text-sm bg-slate-50" value="${wizardUser}" readonly/></div>
+          </div>
+        `;
+      } else if (action === 'subject-basis') {
+        renderSubjectBasisModal(CORE_SUBJECTS[0]);
+        return;
+      } else if (action === 'candidate-basis') {
+        const candidates = getUniqueCandidates(records);
+        renderCandidateBasisModal(candidates[0]?.id || '');
+        return;
+      } else if (action === 'student-subjects' || action === 'edit-cass' || action === 'edit-reg') {
+        titleEl.textContent = action === 'edit-cass' ? 'Edit CASS Scores (Quick View)' : 'Student & Subjects Selection';
+        bodyEl.innerHTML = `
+          <form id="addStudentForm" class="grid grid-cols-1 sm:grid-cols-5 gap-2 p-3 bg-slate-50 rounded border border-slate-200">
+            <input id="stuId" required placeholder="Reg No." class="border rounded px-2 py-1.5 text-xs"/>
+            <input id="stuName" required placeholder="Candidate Name" class="sm:col-span-2 border rounded px-2 py-1.5 text-xs"/>
+            <select id="stuSubj" class="border rounded px-2 py-1.5 text-xs">
+              ${CORE_SUBJECTS.map(s => `<option>${s}</option>`).join('')}
+            </select>
+            <button type="submit" class="bg-blue-700 text-white rounded px-2.5 py-1.5 text-xs font-semibold hover:bg-blue-800">+ Add</button>
+          </form>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" onclick="openModal('subject-basis')" class="px-2.5 py-1 rounded bg-blue-50 border border-blue-200 text-blue-800 font-semibold hover:bg-blue-100">Switch to Subject Basis &rarr;</button>
+            <button type="button" onclick="openModal('candidate-basis')" class="px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold hover:bg-emerald-100">Switch to Candidate Basis &rarr;</button>
+          </div>
+          <div class="overflow-x-auto border rounded max-h-[320px]">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 text-slate-700 border-b sticky top-0">
+                <tr>
+                  <th class="p-2">Reg No.</th>
+                  <th class="p-2">Candidate</th>
+                  <th class="p-2">Subject</th>
+                  <th class="p-2">Yr 1</th>
+                  <th class="p-2">Yr 2</th>
+                  <th class="p-2">Yr 3</th>
+                  <th class="p-2">Avg</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${records.map((r, idx) => {
+                  const avg = ((Number(r.y1 || 0) + Number(r.y2 || 0) + Number(r.y3 || 0)) / 3).toFixed(1);
+                  return `
+                    <tr class="border-b hover:bg-slate-50">
+                      <td class="p-2 font-mono">${r.id}</td>
+                      <td class="p-2">${r.name}</td>
+                      <td class="p-2">${r.subject}</td>
+                      <td class="p-2"><input type="number" min="0" max="100" value="${r.y1 ?? 0}" onchange="updateScore(${idx}, 'y1', this.value)" class="w-14 border rounded px-1 py-0.5"/></td>
+                      <td class="p-2"><input type="number" min="0" max="100" value="${r.y2 ?? 0}" onchange="updateScore(${idx}, 'y2', this.value)" class="w-14 border rounded px-1 py-0.5"/></td>
+                      <td class="p-2"><input type="number" min="0" max="100" value="${r.y3 ?? 0}" onchange="updateScore(${idx}, 'y3', this.value)" class="w-14 border rounded px-1 py-0.5"/></td>
+                      <td class="p-2 font-semibold">${avg}</td>
+                    </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById('addStudentForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const list = loadRecords();
+          list.push({
+            id: document.getElementById('stuId').value.trim(),
+            name: document.getElementById('stuName').value.trim(),
+            subject: document.getElementById('stuSubj').value,
+            y1: 65, y2: 68, y3: 70
+          });
+          saveRecords(list);
+          openModal(action);
+        });
+      } else if (action === 'logout') {
+        titleEl.textContent = 'Log Out Confirmation';
+        bodyEl.innerHTML = `<p>Log out operator <strong>${wizardUser}</strong> from WAEC CASS Offline? Local ` +
+          `<code class="bg-slate-100 px-1 rounded">localStorage</code> records remain preserved.</p>`;
+      } else if (action === 'close') {
+        titleEl.textContent = 'Close Application';
+        bodyEl.innerHTML = `<p>Exit <strong>WAEC CASS Offline (4351113-BAPTIST ACADEMY, GEMBU)</strong>? Use the <em>Close</em> button below to dismiss this dialog.</p>`;
+      } else {
+        titleEl.textContent = 'Offline Tools';
+        bodyEl.innerHTML = `<p>Database integrity check: <strong>OK</strong>. Offline cache synced for Baptist Academy, Gembu.</p>`;
+      }
+
+      backdrop.classList.remove('hidden');
+    }
+
+    function updateScore(index, field, val) {
+      const list = loadRecords();
+      if (!list[index]) return;
+      const num = Math.max(0, Math.min(100, Number(val) || 0));
+      list[index][field] = num;
+      saveRecords(list);
+    }
+
+    // --- Subject Basis CASS Entry Modal ---
+    function renderSubjectBasisModal(selectedSubject) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl = document.getElementById('modalBody');
+      const records = loadRecords();
+      const rows = records
+        .map((r, idx) => ({ ...r, idx }))
+        .filter(r => r.subject === selectedSubject);
+
+      titleEl.textContent = 'CASS Score Sheet — Subject Basis (4351113-BAPTIST ACADEMY, GEMBU)';
+      bodyEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded border border-slate-200">
+          <div class="flex items-center gap-2">
+            <label for="sbSubjectSelect" class="text-xs font-semibold text-slate-700">Select Subject:</label>
+            <select id="sbSubjectSelect" onchange="renderSubjectBasisModal(this.value)" class="border border-slate-300 rounded px-2.5 py-1 text-xs bg-white font-medium">
+              ${CORE_SUBJECTS.map(s => `<option value="${s}" ${s === selectedSubject ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </div>
+          <span class="text-xs text-slate-500">Valid Range: <strong>0 – 100</strong> per year</span>
+        </div>
+
+        <div class="overflow-x-auto border rounded">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700 border-b">
+              <tr>
+                <th class="p-2">Reg No.</th>
+                <th class="p-2">Candidate Name</th>
+                <th class="p-2 text-center">Year 1 (CA)</th>
+                <th class="p-2 text-center">Year 2 (CA)</th>
+                <th class="p-2 text-center">Year 3 (CA)</th>
+                <th class="p-2 text-center">Total</th>
+                <th class="p-2 text-center">Average</th>
+              </tr>
+            </thead>
+            <tbody id="sbTableBody">
+              ${rows.length ? rows.map(r => {
+                const total = Number(r.y1 || 0) + Number(r.y2 || 0) + Number(r.y3 || 0);
+                const avg = (total / 3).toFixed(1);
+                return `
+                  <tr class="border-b hover:bg-blue-50/40" data-idx="${r.idx}">
+                    <td class="p-2 font-mono">${r.id}</td>
+                    <td class="p-2 font-medium">${r.name}</td>
+                    <td class="p-2 text-center"><input type="number" min="0" max="100" value="${r.y1 ?? 0}" data-field="y1" oninput="recalcBasisRow(this)" class="w-16 text-center border rounded px-1 py-0.5"/></td>
+                    <td class="p-2 text-center"><input type="number" min="0" max="100" value="${r.y2 ?? 0}" data-field="y2" oninput="recalcBasisRow(this)" class="w-16 text-center border rounded px-1 py-0.5"/></td>
+                    <td class="p-2 text-center"><input type="number" min="0" max="100" value="${r.y3 ?? 0}" data-field="y3" oninput="recalcBasisRow(this)" class="w-16 text-center border rounded px-1 py-0.5"/></td>
+                    <td class="p-2 text-center font-semibold row-total">${total}</td>
+                    <td class="p-2 text-center font-bold text-blue-800 row-avg">${avg}</td>
+                  </tr>`;
+              }).join('') : `<tr><td colspan="7" class="p-4 text-center text-slate-500">No candidates registered for ${selectedSubject}.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span id="basisSaveStatus" class="text-xs font-semibold text-emerald-700"></span>
+          <button type="button" onclick="saveBasisTable('sbTableBody')" class="px-4 py-1.5 rounded bg-blue-700 text-white text-xs font-semibold hover:bg-blue-800">
+            Save Changes
+          </button>
+        </div>
+      `;
+      backdrop.classList.remove('hidden');
+    }
+
+    // --- Candidate Basis CASS Entry Modal ---
+    function renderCandidateBasisModal(selectedId) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl = document.getElementById('modalBody');
+      const records = loadRecords();
+      const candidates = getUniqueCandidates(records);
+      const activeId = selectedId || candidates[0]?.id || '';
+      const rows = records
+        .map((r, idx) => ({ ...r, idx }))
+        .filter(r => r.id === activeId);
+
+      titleEl.textContent = 'CASS Score Sheet — Candidate Basis (4351113-BAPTIST ACADEMY, GEMBU)';
+      bodyEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded border border-slate-200">
+          <div class="flex items-center gap-2">
+            <label for="cbCandidateSelect" class="text-xs font-semibold text-slate-700">Select Candidate:</label>
+            <select id="cbCandidateSelect" onchange="renderCandidateBasisModal(this.value)" class="border border-slate-300 rounded px-2.5 py-1 text-xs bg-white font-medium">
+              ${candidates.map(c => `<option value="${c.id}" ${c.id === activeId ? 'selected' : ''}>${c.id} — ${c.name}</option>`).join('')}
+            </select>
+          </div>
+          <span class="text-xs text-slate-500">Valid Range: <strong>0 – 100</strong> per year</span>
+        </div>
+
+        <div class="overflow-x-auto border rounded">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700 border-b">
+              <tr>
+                <th class="p-2">Subject</th>
+                <th class="p-2 text-center">Year 1 (CA)</th>
+                <th class="p-2 text-center">Year 2 (CA)</th>
+                <th class="p-2 text-center">Year 3 (CA)</th>
+                <th class="p-2 text-center">Total</th>
+                <th class="p-2 text-center">Average</th>
+              </tr>
+            </thead>
+            <tbody id="cbTableBody">
+              ${rows.map(r => {
+                const total = Number(r.y1 || 0) + Number(r.y2 || 0) + Number(r.y3 || 0);
+                const avg = (total / 3).toFixed(1);
+                return `
+                  <tr class="border-b hover:bg-emerald-50/40" data-idx="${r.idx}">
+                    <td class="p-2 font-medium">${r.subject}</td>
+                    <td class="p-2 text-center"><input type="number" min="0" max="100" value="${r.y1 ?? 0}" data-field="y1" oninput="recalcBasisRow(this)" class="w-16 text-center border rounded px-1 py-0.5"/></td>
+                    <td class="p-2 text-center"><input type="number" min="0" max="100" value="${r.y2 ?? 0}" data-field="y2" oninput="recalcBasisRow(this)" class="w-16 text-center border rounded px-1 py-0.5"/></td>
+                    <td class="p-2 text-center"><input type="number" min="0" max="100" value="${r.y3 ?? 0}" data-field="y3" oninput="recalcBasisRow(this)" class="w-16 text-center border rounded px-1 py-0.5"/></td>
+                    <td class="p-2 text-center font-semibold row-total">${total}</td>
+                    <td class="p-2 text-center font-bold text-emerald-800 row-avg">${avg}</td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span id="basisSaveStatus" class="text-xs font-semibold text-emerald-700"></span>
+          <button type="button" onclick="saveBasisTable('cbTableBody')" class="px-4 py-1.5 rounded bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800">
+            Save Changes
+          </button>
+        </div>
+      `;
+      backdrop.classList.remove('hidden');
+    }
+
+    function recalcBasisRow(input) {
+      const val = Number(input.value);
+      const invalid = isNaN(val) || val < 0 || val > 100;
+      input.classList.toggle('border-red-500', invalid);
+      input.classList.toggle('bg-red-50', invalid);
+      const tr = input.closest('tr');
+      const nums = Array.from(tr.querySelectorAll('input[type="number"]')).map(el => Number(el.value) || 0);
+      const total = nums.reduce((a, b) => a + b, 0);
+      tr.querySelector('.row-total').textContent = total;
+      tr.querySelector('.row-avg').textContent = (total / 3).toFixed(1);
+    }
+
+    function saveBasisTable(tbodyId) {
+      const tbody = document.getElementById(tbodyId);
+      const status = document.getElementById('basisSaveStatus');
+      const list = loadRecords();
+      let hasInvalid = false;
+
+      tbody.querySelectorAll('tr[data-idx]').forEach(tr => {
+        const idx = Number(tr.dataset.idx);
+        tr.querySelectorAll('input[type="number"]').forEach(inp => {
+          const val = Number(inp.value);
+          if (inp.value === '' || isNaN(val) || val < 0 || val > 100) {
+            hasInvalid = true;
+            inp.classList.add('border-red-500', 'bg-red-50');
+          } else {
+            list[idx][inp.dataset.field] = val;
+          }
+        });
+      });
+
+      if (hasInvalid) {
+        status.className = 'text-xs font-semibold text-red-600';
+        status.textContent = 'Please correct highlighted scores (must be between 0 and 100).';
+        return;
+      }
+
+      saveRecords(list);
+      status.className = 'text-xs font-semibold text-emerald-700';
+      status.textContent = 'Changes saved to offline localStorage database!';
+    }
+
+    // --- Administration, Reports & Tools Modals ---
+    function openAdminModal(type) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl = document.getElementById('modalBody');
+
+      if (type === 'update-centre') {
+        titleEl.textContent = 'Update Centre Details & Curriculum';
+        bodyEl.innerHTML = `
+          <div class="p-4 rounded border border-emerald-200 bg-emerald-50 text-emerald-900 space-y-2 text-xs">
+            <div class="font-bold text-sm">&#10004; Curriculum Check Complete</div>
+            <p>Centre <strong>4351113 - BAPTIST ACADEMY, GEMBU</strong> is now synchronized with the latest WAEC Program/Subject Configuration.</p>
+            <p class="text-slate-600">Updated: 25 Dec 2026 • Active Subjects: ${CORE_SUBJECTS.join(', ')}</p>
+          </div>
+        `;
+      } else if (type === 'manage-users') {
+        const users = loadUsers();
+        titleEl.textContent = 'Manage Users';
+        bodyEl.innerHTML = `
+          <form id="addUserAdminForm" class="flex flex-wrap gap-2 bg-slate-50 p-3 rounded border">
+            <input id="adminNewUser" required placeholder="New Username" class="flex-1 min-w-[140px] border rounded px-2.5 py-1.5 text-xs"/>
+            <select id="adminNewRole" class="border rounded px-2.5 py-1.5 text-xs bg-white">
+              <option>Operator</option>
+              <option>Administrator</option>
+            </select>
+            <button type="submit" class="px-3 py-1.5 rounded bg-blue-700 text-white text-xs font-semibold hover:bg-blue-800">+ Add User</button>
+          </form>
+          <table class="w-full text-xs text-left border rounded overflow-hidden">
+            <thead class="bg-slate-100 border-b"><tr><th class="p-2">Username</th><th class="p-2">Role</th><th class="p-2">Status</th></tr></thead>
+            <tbody>
+              ${users.map(u => `<tr class="border-b"><td class="p-2 font-semibold">${u.username}</td><td class="p-2">${u.role}</td><td class="p-2 text-emerald-700 font-medium">${u.status}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        `;
+        document.getElementById('addUserAdminForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const list = loadUsers();
+          list.push({
+            username: document.getElementById('adminNewUser').value.trim().toUpperCase(),
+            role: document.getElementById('adminNewRole').value,
+            status: 'Active'
+          });
+          saveUsers(list);
+          openAdminModal('manage-users');
+        });
+      } else if (type === 'session-setup') {
+        const current = localStorage.getItem(SESSION_KEY) || '2019 / 2020';
+        titleEl.textContent = 'Academic Session Setup';
+        bodyEl.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <label class="block font-semibold text-slate-700">Active Academic Session</label>
+            <select id="sessionSelect" class="w-full border rounded px-2.5 py-2 text-sm bg-white">
+              <option ${current === '2019 / 2020' ? 'selected' : ''}>2019 / 2020</option>
+              <option ${current === '2020 / 2021' ? 'selected' : ''}>2020 / 2021</option>
+              <option ${current === '2021 / 2022' ? 'selected' : ''}>2021 / 2022</option>
+              <option ${current === '2025 / 2026' ? 'selected' : ''}>2025 / 2026</option>
+            </select>
+            <button type="button" onclick="saveAcademicSession()" class="px-4 py-1.5 rounded bg-blue-700 text-white font-semibold hover:bg-blue-800">Save Session</button>
+            <span id="sessionSaveMsg" class="ml-2 text-emerald-700 font-semibold"></span>
+          </div>
+        `;
+      } else {
+        titleEl.textContent = 'Sync Status Check';
+        const records = loadRecords();
+        bodyEl.innerHTML = `
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded bg-blue-50 border border-blue-200">
+              <strong>Offline Mode:</strong> Active (Local Browser Storage)
+            </div>
+            <div class="p-3 rounded bg-slate-50 border">
+              Stored Subject Records: <strong>${records.length}</strong> • Candidates: <strong>${getUniqueCandidates(records).length}</strong>
+            </div>
+            <div class="p-3 rounded bg-emerald-50 border border-emerald-200 text-emerald-800">
+              Database status is healthy and ready for export or backup.
+            </div>
+          </div>
+        `;
+      }
+
+      backdrop.classList.remove('hidden');
+    }
+
+    function saveAcademicSession() {
+      const val = document.getElementById('sessionSelect').value;
+      try { localStorage.setItem(SESSION_KEY, val); } catch (e) {}
+      document.getElementById('sessionSaveMsg').textContent = `Updated to ${val}`;
+      document.getElementById('windowTitleText').textContent =
+        `WAEC CASS Offline (4351113-BAPTIST ACADEMY, GEMBU, GEMBU - ${val} Academic Session)`;
+    }
+
+    function backupDatabase() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        centre: '4351113-BAPTIST ACADEMY, GEMBU',
+        session: localStorage.getItem(SESSION_KEY) || '2019 / 2020',
+        user: wizardUser,
+        records: loadRecords(),
+        users: loadUsers()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `waec_cass_backup_4351113.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showStatusBanner('JSON backup downloaded successfully.');
+    }
+
+    function triggerRestoreDatabase() {
+      document.getElementById('restoreFileInput')?.click();
+    }
+
+    function handleRestoreFile(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.records)) saveRecords(data.records);
+          if (Array.isArray(data.users)) saveUsers(data.users);
+          showStatusBanner(`Database restored from ${file.name}.`);
+        } catch (err) {
+          showStatusBanner('Invalid backup JSON file.');
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = '';
+    }
+
+    function openReportModal(type) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl = document.getElementById('modalBody');
+      const records = loadRecords();
+      const candidates = getUniqueCandidates(records);
+
+      if (type === 'reg-summary') {
+        titleEl.textContent = 'Candidate Registration Summary';
+        bodyEl.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs mb-2">
+            <div class="p-3 rounded border bg-blue-50"><div class="text-slate-500">Candidates</div><div class="text-xl font-bold text-blue-900">${candidates.length}</div></div>
+            <div class="p-3 rounded border bg-emerald-50"><div class="text-slate-500">Subject Entries</div><div class="text-xl font-bold text-emerald-900">${records.length}</div></div>
+            <div class="p-3 rounded border bg-amber-50"><div class="text-slate-500">Centre Code</div><div class="text-xl font-bold text-amber-900">4351113</div></div>
+          </div>
+          <div class="overflow-x-auto border rounded">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 border-b"><tr><th class="p-2">Reg No.</th><th class="p-2">Candidate Name</th><th class="p-2">Subjects Registered</th></tr></thead>
+              <tbody>
+                ${candidates.map(c => {
+                  const subjs = records.filter(r => r.id === c.id).map(r => r.subject).join(', ');
+                  return `<tr class="border-b"><td class="p-2 font-mono">${c.id}</td><td class="p-2 font-medium">${c.name}</td><td class="p-2 text-slate-600">${subjs}</td></tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        titleEl.textContent = 'Export to CSV / Print Report';
+        bodyEl.innerHTML = `
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" onclick="exportCassCsv()" class="px-3.5 py-1.5 rounded bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800">Download CSV</button>
+            <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded bg-slate-700 text-white text-xs font-semibold hover:bg-slate-800">Print Report</button>
+          </div>
+          <div class="overflow-x-auto border rounded max-h-[300px]">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 border-b sticky top-0">
+                <tr><th class="p-2">Reg No.</th><th class="p-2">Candidate</th><th class="p-2">Subject</th><th class="p-2">Yr 1</th><th class="p-2">Yr 2</th><th class="p-2">Yr 3</th><th class="p-2">Avg</th></tr>
+              </thead>
+              <tbody>
+                ${records.map(r => {
+                  const avg = ((Number(r.y1 || 0) + Number(r.y2 || 0) + Number(r.y3 || 0)) / 3).toFixed(1);
+                  return `<tr class="border-b"><td class="p-2 font-mono">${r.id}</td><td class="p-2">${r.name}</td><td class="p-2">${r.subject}</td><td class="p-2">${r.y1}</td><td class="p-2">${r.y2}</td><td class="p-2">${r.y3}</td><td class="p-2 font-semibold">${avg}</td></tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      backdrop.classList.remove('hidden');
+    }
+
+    function exportCassCsv() {
+      const records = loadRecords();
+      const header = ['RegNo', 'CandidateName', 'Subject', 'Year1', 'Year2', 'Year3', 'Average'];
+      const lines = [header.join(',')];
+      records.forEach(r => {
+        const avg = ((Number(r.y1 || 0) + Number(r.y2 || 0) + Number(r.y3 || 0)) / 3).toFixed(1);
+        lines.push([r.id, `"${r.name}"`, `"${r.subject}"`, r.y1, r.y2, r.y3, avg].join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'waec_cass_4351113_scores.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function validateAllCassEntries() {
+      const records = loadRecords();
+      const issues = records.filter(r =>
+        [r.y1, r.y2, r.y3].some(v => v === '' || v === null || v === undefined || isNaN(v) || Number(v) < 0 || Number(v) > 100)
+      );
+      const backdrop = document.getElementById('modalBackdrop');
+      document.getElementById('modalTitle').textContent = 'Validate CASS Entries';
+      document.getElementById('modalBody').innerHTML = issues.length === 0
+        ? `<div class="p-4 rounded bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-1">
+            <div class="font-bold text-sm">&#10004; Validation Passed</div>
+            <p>All <strong>${records.length}</strong> CASS score entries across <strong>${getUniqueCandidates(records).length}</strong> candidates are complete and within the valid range (0–100).</p>
+           </div>`
+        : `<div class="p-4 rounded bg-red-50 border border-red-200 text-red-900 text-xs">
+            Found <strong>${issues.length}</strong> entries with missing or out-of-range scores. Please review them in Subject Basis or Candidate Basis.
+           </div>`;
+      backdrop.classList.remove('hidden');
+    }
+
+    // --- Classic Windows Calculator Logic ---
+    let calcExpr = '';
+    function openCalculator() {
+      document.getElementById('calcPopup').classList.remove('hidden');
+    }
+    function closeCalculator() {
+      document.getElementById('calcPopup').classList.add('hidden');
+    }
+    function calcInput(ch) {
+      calcExpr += ch;
+      document.getElementById('calcDisplay').value = calcExpr;
+    }
+    function calcClear() {
+      calcExpr = '';
+      document.getElementById('calcDisplay').value = '0';
+    }
+    function calcBackspace() {
+      calcExpr = calcExpr.slice(0, -1);
+      document.getElementById('calcDisplay').value = calcExpr || '0';
+    }
+    function calcEquals() {
+      try {
+        if (!/^[0-9+\-*/%.() ]+$/.test(calcExpr)) throw new Error('Invalid');
+        const res = Function(`"use strict"; return (${calcExpr})`)();
+        calcExpr = String(Number.isFinite(res) ? res : 0);
+        document.getElementById('calcDisplay').value = calcExpr;
+      } catch (e) {
+        calcExpr = '';
+        document.getElementById('calcDisplay').value = 'Error';
+      }
+    }
+
+    function showStatusBanner(msg) {
+      document.getElementById('countryInfoText').textContent = msg;
+    }
+
+    // --- Sequential First-Run Setup Wizard Logic ---
+    const NIGERIAN_STATES = [
+      'Abia','Abuja','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno',
+      'Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','Gombe','Imo','Jigawa','Kaduna',
+      'Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nassarawa','Niger','OffShore','Ogun',
+      'Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'
+    ];
+
+    const TARABA_LGAS = [
+      '(select)','Ardo-Kola','Bali','Donga','Gashaka','Gassol','Ibi','Jalingo',
+      'Karim Lamido','Kurmi','Lau','Sardauuna','Takum','Ussa','Wukari','Yorro Lha','Zing'
+    ];
+
+    const SARDAUUNA_SCHOOLS = [
+      '(select)',
+      '4351101 - GOVERNMENT SCIENCE SECONDARY SCHOOL',
+      '4351102 - GOVERNMENT DAY SECONDARY SCHOOL',
+      '4351103 - GOVERNMENT DAY SECONDARY SCHOOL',
+      '4351104 - GOVERNMENT DAY SECONDARY SCHOOL',
+      '4351105 - GOVERNMENT SECONDARY SCHOOL',
+      '4351106 - GOVERNMENT DAY SECONDARY SCHOOL',
+      '4351107 - GOVERNMENT DAY SECONDARY SCHOOL',
+      '4351108 - GOVERNMENT DAY SECONDARY SCHOOL',
+      '4351109 - GOVERNMENT DAY SECONDARY SCHOOL',
+      '4351110 - GOVERNMENT DAY SECONDARY SCHOOL',
+      '4351111 - GOVERNMENT DAY SECONDARY SCHOOL',
+      '4351112 - GOVERNMENT DAY SECONDARY SCHOOL',
+      '4351113 - BAPTIST ACADEMY, GEMBU'
+    ];
+
+    const COUNTRY_CODES = {
+      'GHANA': { code: '+233', hint: 'Example: 241234567' },
+      'LIBERIA': { code: '+231', hint: 'Example: 770123456' },
+      'NIGERIA': { code: '+234', hint: 'Example: 8031234567' },
+      'SIERRA LEONE': { code: '+232', hint: 'Example: 76123456' },
+      'THE GAMBIA': { code: '+220', hint: 'Example: 7012345' }
+    };
+
+    let wizardUser = 'GEMKROOK';
+
+    function updateLogoutMenuLabel() {
+      const el = document.getElementById('menuLogoutItem');
+      if (el) el.textContent = `LogOut ${wizardUser}`;
+    }
+
+    // --- Classic Menu Bar Dropdown Logic ---
+    function closeAllMenus() {
+      ['menuFileDropdown','menuRegisterDropdown','menuReportsDropdown','menuAdminDropdown','menuToolsDropdown']
+        .forEach(id => document.getElementById(id)?.classList.add('hidden'));
+      ['menuFileTrigger','menuRegisterTrigger','menuReportsTrigger','menuAdminTrigger','menuToolsTrigger']
+        .forEach(id => document.getElementById(id)?.classList.remove('open'));
+    }
+
+    function toggleTopMenu(name, ev) {
+      if (ev) ev.stopPropagation();
+      const map = {
+        file: ['menuFileDropdown', 'menuFileTrigger'],
+        register: ['menuRegisterDropdown', 'menuRegisterTrigger'],
+        reports: ['menuReportsDropdown', 'menuReportsTrigger'],
+        admin: ['menuAdminDropdown', 'menuAdminTrigger'],
+        tools: ['menuToolsDropdown', 'menuToolsTrigger']
+      };
+      const pair = map[name];
+      if (!pair) return;
+      const dd = document.getElementById(pair[0]);
+      const trig = document.getElementById(pair[1]);
+      const wasOpen = !dd.classList.contains('hidden');
+      closeAllMenus();
+      if (!wasOpen) {
+        updateLogoutMenuLabel();
+        dd.classList.remove('hidden');
+        trig.classList.add('open');
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#topMenuBar')) {
+        closeAllMenus();
+      }
+    });
+
+    function closeClassicMenuOverlay() {
+      document.getElementById('classicMenuOverlay').classList.add('hidden');
+      document.getElementById('changePwdModal').classList.add('hidden');
+      document.getElementById('sysDateWrapper').classList.add('hidden');
+      document.getElementById('sysResetOverlay').classList.add('hidden');
+      document.getElementById('subjectConfigAlertModal').classList.add('hidden');
+      document.getElementById('sysDateModal')?.classList.remove('opacity-40');
+    }
+
+    // --- File > Change Password ---
+    function openChangePasswordModal() {
+      closeAllMenus();
+      closeClassicMenuOverlay();
+      document.getElementById('chgPwdUser').value = wizardUser;
+      document.getElementById('chgPwdOld').value = '';
+      document.getElementById('chgPwdNew').value = '';
+      document.getElementById('chgPwdConfirm').value = '';
+      const fb = document.getElementById('chgPwdFeedback');
+      fb.classList.add('hidden');
+      document.getElementById('classicMenuOverlay').classList.remove('hidden');
+      document.getElementById('changePwdModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('chgPwdNew').focus(), 60);
+    }
+
+    function submitPasswordChange() {
+      const pNew = document.getElementById('chgPwdNew').value;
+      const pConfirm = document.getElementById('chgPwdConfirm').value;
+      const fb = document.getElementById('chgPwdFeedback');
+      fb.classList.remove('hidden', 'text-red-600', 'text-emerald-700');
+      if (!pNew || pNew !== pConfirm) {
+        fb.textContent = 'New password and confirmation must match.';
+        fb.classList.add('text-red-600');
+        return;
+      }
+      fb.textContent = 'Password updated successfully!';
+      fb.classList.add('text-emerald-700');
+    }
+
+    // --- File > Change System Date/Time ---
+    function updateFormattedDateLabel() {
+      const raw = document.getElementById('sysDateInput').value;
+      if (!raw) return;
+      const dt = new Date(raw + 'T14:40:00');
+      const formatted = dt.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+      document.getElementById('sysDateFormatted').textContent = formatted;
+    }
+
+    function openSystemDateModal() {
+      closeAllMenus();
+      closeClassicMenuOverlay();
+      updateFormattedDateLabel();
+      document.getElementById('classicMenuOverlay').classList.remove('hidden');
+      document.getElementById('sysDateWrapper').classList.remove('hidden');
+      document.getElementById('sysResetOverlay').classList.add('hidden');
+      document.getElementById('sysDateModal').classList.remove('opacity-40');
+    }
+
+    function openSystemResetConfirm() {
+      document.getElementById('sysDateModal').classList.add('opacity-40');
+      document.getElementById('sysResetOverlay').classList.remove('hidden');
+    }
+
+    function closeSystemResetConfirm() {
+      document.getElementById('sysResetOverlay').classList.add('hidden');
+      document.getElementById('sysDateModal').classList.remove('opacity-40');
+    }
+
+    function confirmSystemDateReset() {
+      const raw = document.getElementById('sysDateInput').value;
+      if (raw) {
+        const dt = new Date(raw + 'T14:40:00');
+        const shortDate = `${dt.getMonth() + 1}/${dt.getDate()}/${dt.getFullYear()}`;
+        const clock = document.getElementById('clockDisplay');
+        if (clock) {
+          clock.innerHTML = `<div>2:40 PM</div><div>${shortDate}</div>`;
+        }
+      }
+      closeClassicMenuOverlay();
+      showStatusBanner(`System Date updated to ${document.getElementById('sysDateFormatted').textContent}.`);
+    }
+
+    // --- File > LogOut <USERNAME> ---
+    function handleMenuLogout() {
+      closeAllMenus();
+      closeClassicMenuOverlay();
+      startSetupWizard(2);
+      showStatusBanner(`Logged out ${wizardUser}. Re-enter credentials to continue.`);
+    }
+
+    // --- Register > School Details ---
+    function openSchoolDetailsModal() {
+      closeAllMenus();
+      closeClassicMenuOverlay();
+      const titleEl = document.querySelector('#step6Modal .flex.items-center.gap-2 span');
+      if (titleEl) {
+        titleEl.textContent = '4351113-BAPTIST ACADEMY, GEMBU';
+      }
+      document.getElementById('wizardOverlay').classList.remove('hidden');
+      ['step1Modal','step2Wrapper','step3Overlay','step4Overlay','step5Modal'].forEach(id =>
+        document.getElementById(id).classList.add('hidden')
+      );
+      document.getElementById('cfgCountry').value = 'NIGERIA';
+      document.getElementById('cfgUsername').value = wizardUser;
+      document.getElementById('step6Modal').classList.remove('hidden');
+      renderConfigEmblem(''); // Shows WAEC sunburst emblem as in Screenshot 36
+    }
+
+    // --- Register > Student and Subject Selection ---
+    function openSubjectConfigAlertModal() {
+      closeAllMenus();
+      closeClassicMenuOverlay();
+      document.getElementById('classicMenuOverlay').classList.remove('hidden');
+      document.getElementById('subjectConfigAlertModal').classList.remove('hidden');
+    }
+
+    function setRibbonEnabled(enabled) {
+      document.getElementById('ribbonPanel').classList.toggle('ribbon-disabled', !enabled);
+    }
+
+    function startSetupWizard(step = 1) {
+      document.getElementById('wizardOverlay').classList.remove('hidden');
+      document.getElementById('windowTitleText').textContent = 'WAEC CASS Offline';
+      document.getElementById('statusBarText').innerHTML = 'Status ::- For Candidates from 2021/2022 Academic Session';
+      document.getElementById('statusRightText').textContent = 'New Installation Detected • Setup Required';
+      goToWizardStep(step);
+    }
+
+    function goToWizardStep(step) {
+      const ids = ['step1Modal','step2Wrapper','step3Overlay','step4Overlay','step5Modal','step6Modal'];
+      ids.forEach(id => document.getElementById(id).classList.add('hidden'));
+      const step2Modal = document.getElementById('step2Modal');
+      step2Modal.classList.remove('opacity-40');
+
+      const indicator = document.getElementById('stepIndicator');
+      if (step === 1) {
+        setRibbonEnabled(false);
+        document.getElementById('step1Modal').classList.remove('hidden');
+        indicator.textContent = 'Step 1 of 6: Restore Backup';
+      } else if (step === 2) {
+        setRibbonEnabled(false);
+        document.getElementById('step2Wrapper').classList.remove('hidden');
+        indicator.textContent = 'Step 2 of 6: Create New User';
+      } else if (step === 3) {
+        setRibbonEnabled(false);
+        document.getElementById('step2Wrapper').classList.remove('hidden');
+        step2Modal.classList.add('opacity-40');
+        document.getElementById('step3Overlay').classList.remove('hidden');
+        indicator.textContent = 'Step 3 of 6: Confirm User Creation';
+      } else if (step === 4) {
+        setRibbonEnabled(false);
+        document.getElementById('step2Wrapper').classList.remove('hidden');
+        step2Modal.classList.add('opacity-40');
+        document.getElementById('step4Overlay').classList.remove('hidden');
+        indicator.textContent = 'Step 4 of 6: Success';
+      } else if (step === 5) {
+        setRibbonEnabled(true);
+        document.getElementById('step5Modal').classList.remove('hidden');
+        indicator.textContent = 'Step 5 of 6: School Registration Alert';
+      } else if (step === 6) {
+        setRibbonEnabled(true);
+        document.getElementById('cfgUsername').value = wizardUser.toUpperCase();
+        renderConfigEmblem('');
+        document.getElementById('step6Modal').classList.remove('hidden');
+        indicator.textContent = 'Step 6 of 6: School Configuration';
+      }
+    }
+
+    function handleRestoreBackup() {
+      showStatusBanner('Mock restore completed — skipping directly to main dashboard.');
+      skipToDashboard();
+    }
+
+    function validateAndEnquireUser() {
+      const u = document.getElementById('wizUsername').value.trim();
+      const p1 = document.getElementById('wizPassword').value;
+      const p2 = document.getElementById('wizConfirmPassword').value;
+      const err = document.getElementById('userFormError');
+      if (!u) {
+        err.textContent = 'Please enter a User Name.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (!p1 || p1 !== p2) {
+        err.textContent = 'Passwords must match and cannot be empty.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      wizardUser = u.toUpperCase();
+      goToWizardStep(3);
+    }
+
+    function completeUserCreation() {
+      try { localStorage.setItem('waec_cass_user', wizardUser); } catch (e) {}
+      goToWizardStep(5);
+    }
+
+    function renderConfigEmblem(country) {
+      const box = document.getElementById('configEmblemBox');
+      const label = document.getElementById('configEmblemLabel');
+      if (country === 'NIGERIA') {
+        label.textContent = 'Federal Republic of Nigeria';
+        box.innerHTML = `<svg viewBox="0 0 140 120" class="w-full h-full">
+          <path d="M22,95 C10,72 14,48 34,42 L44,86 Z" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <path d="M118,95 C130,72 126,48 106,42 L96,86 Z" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <path d="M48,26 Q70,6 92,26 L78,40 L62,40 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+          <path d="M46,38 L94,38 L88,88 C78,100 70,104 70,104 C70,104 62,100 52,88 Z" fill="#111827" stroke="#1e293b" stroke-width="2"/>
+          <path d="M55,44 L70,66 L85,44 L85,58 L70,80 L55,58 Z" fill="#ffffff"/>
+          <path d="M18,98 Q70,118 122,98 L116,110 Q70,126 24,110 Z" fill="#eab308" stroke="#854d0e" stroke-width="1.5"/>
+          <text x="70" y="109" text-anchor="middle" fill="#111827" font-size="6.2" font-weight="800">UNITY AND FAITH PEACE AND PROGRESS</text>
+        </svg>`;
+      } else if (country === 'GHANA') {
+        label.textContent = 'Republic of Ghana';
+        box.innerHTML = `<svg viewBox="0 0 120 120" class="w-28 h-28"><path d="M25,20 H95 V75 C80,95 60,105 60,105 C60,105 40,95 25,75 Z" fill="#006b3f" stroke="#111" stroke-width="3"/><rect x="25" y="45" width="70" height="18" fill="#fcd116"/><polygon points="60,24 64,36 76,36 66,43 70,55 60,48 50,55 54,43 44,36 56,36" fill="#111"/></svg>`;
+      } else if (country === 'LIBERIA') {
+        label.textContent = 'Republic of Liberia';
+        box.innerHTML = `<svg viewBox="0 0 120 100" class="w-28 h-28"><ellipse cx="60" cy="50" rx="50" ry="38" fill="#1d4ed8" stroke="#1e293b" stroke-width="3"/><path d="M20,58 Q60,42 100,58 L94,76 Q60,84 26,76 Z" fill="#0284c7"/></svg>`;
+      } else if (country === 'SIERRA LEONE') {
+        label.textContent = 'Republic of Sierra Leone';
+        box.innerHTML = `<svg viewBox="0 0 120 120" class="w-28 h-28"><path d="M28,20 H92 V78 C78,94 60,102 60,102 C60,102 42,94 28,78 Z" fill="#fff" stroke="#1e293b" stroke-width="3"/><rect x="30" y="22" width="60" height="24" fill="#1eb53a"/><rect x="30" y="72" width="60" height="18" fill="#0072c6"/></svg>`;
+      } else if (country === 'THE GAMBIA') {
+        label.textContent = 'The Gambia';
+        box.innerHTML = `<svg viewBox="0 0 120 120" class="w-28 h-28"><path d="M28,20 H92 V78 C78,94 60,102 60,102 C60,102 42,94 28,78 Z" fill="#2563eb" stroke="#1e293b" stroke-width="3"/><line x1="42" y1="36" x2="78" y2="76" stroke="#facc15" stroke-width="6"/><line x1="78" y1="36" x2="42" y2="76" stroke="#facc15" stroke-width="6"/></svg>`;
+      } else {
+        label.textContent = 'WAEC Council';
+        box.innerHTML = `<svg viewBox="0 0 140 140" class="w-32 h-32">
+          <polygon points="70,6 82,42 114,22 98,58 136,64 102,82 128,110 92,102 96,136 74,110 70,138 66,110 44,136 48,102 12,110 38,82 4,64 42,58 26,22 58,42" fill="#facc15" stroke="#1e3a8a" stroke-width="3"/>
+          <circle cx="70" cy="72" r="30" fill="#1e3a8a" stroke="#fde047" stroke-width="3"/>
+          <text x="70" y="78" text-anchor="middle" fill="#fde047" font-size="18" font-weight="800">WAEC</text>
+        </svg>`;
+      }
+    }
+
+    function onCountryChange() {
+      const country = document.getElementById('cfgCountry').value;
+      const stateSel = document.getElementById('cfgState');
+      const lgaSel = document.getElementById('cfgLga');
+      const schoolSel = document.getElementById('cfgSchool');
+      const codeInfo = COUNTRY_CODES[country] || { code: '+234', hint: 'Example: (select country)' };
+
+      document.getElementById('cfgPhoneCode').value = codeInfo.code;
+      document.getElementById('cfgPhoneHint').textContent = codeInfo.hint;
+      renderConfigEmblem(country);
+
+      if (country === 'NIGERIA') {
+        document.getElementById('cfgStateLabel').textContent = 'State';
+        document.getElementById('cfgLgaLabel').textContent = 'Local Government';
+        stateSel.innerHTML = '<option value="">(select)</option>' +
+          NIGERIAN_STATES.map(s => `<option value="${s}">${s}</option>`).join('');
+      } else {
+        document.getElementById('cfgStateLabel').textContent = 'State/Region';
+        document.getElementById('cfgLgaLabel').textContent = 'Local Government/District';
+        stateSel.innerHTML = '<option value="">(select)</option>' + (country ? `<option value="${country} Central">${country} Central</option>` : '');
+      }
+      lgaSel.innerHTML = '<option value="">(select)</option>';
+      schoolSel.innerHTML = '<option value="">(select)</option>';
+    }
+
+    function onStateChange() {
+      const state = document.getElementById('cfgState').value;
+      const lgaSel = document.getElementById('cfgLga');
+      const schoolSel = document.getElementById('cfgSchool');
+      if (state === 'Taraba') {
+        lgaSel.innerHTML = TARABA_LGAS.map(l => `<option value="${l === '(select)' ? '' : l}">${l}</option>`).join('');
+      } else {
+        lgaSel.innerHTML = '<option value="">(select)</option>' + (state ? `<option value="${state} Central">${state} Central</option>` : '');
+      }
+      schoolSel.innerHTML = '<option value="">(select)</option>';
+    }
+
+    function onLgaChange() {
+      const lga = document.getElementById('cfgLga').value;
+      const schoolSel = document.getElementById('cfgSchool');
+      if (lga === 'Sardauuna') {
+        schoolSel.innerHTML = SARDAUUNA_SCHOOLS.map(s => `<option value="${s === '(select)' ? '' : s}">${s}</option>`).join('');
+      } else {
+        schoolSel.innerHTML = '<option value="">(select)</option>' + (lga ? `<option value="4351113 - BAPTIST ACADEMY, GEMBU">4351113 - BAPTIST ACADEMY, GEMBU</option>` : '');
+      }
+    }
+
+    document.getElementById('schoolConfigForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const country = document.getElementById('cfgCountry').value;
+      const school = document.getElementById('cfgSchool').value;
+      const addr = document.getElementById('cfgAddress').value.trim();
+      const loc = document.getElementById('cfgLocation').value.trim();
+      const phone = document.getElementById('cfgPhone').value.trim();
+      const email = document.getElementById('cfgEmail').value.trim();
+      const contact = document.getElementById('cfgContact').value.trim();
+      const err = document.getElementById('cfgError');
+
+      if (!country || !school || !addr || !loc || !phone || !email || !contact) {
+        err.textContent = 'Please complete all compulsory fields marked with *.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      const normalizedSchool = school.replace(' - ', '-');
+      document.getElementById('windowTitleText').textContent =
+        `WAEC CASS Offline (${normalizedSchool}, ${loc.toUpperCase()} - 2019 / 2020 Academic Session)`;
+      document.getElementById('statusBarText').innerHTML =
+        `Welcome <strong class="font-semibold">${wizardUser}</strong> :: - For Candidates from 2021/2022 Academic Session`;
+      document.getElementById('statusRightText').textContent = 'Offline Storage Active';
+      try {
+        localStorage.setItem('waec_cass_school_cfg', JSON.stringify({ country, school, addr, loc, phone, email, contact, user: wizardUser }));
+      } catch (ex) {}
+      document.getElementById('wizardOverlay').classList.add('hidden');
+      setRibbonEnabled(true);
+      document.getElementById('stepIndicator').textContent = 'Setup Complete • Dashboard Active';
+    });
+
+    function skipToDashboard() {
+      document.getElementById('wizardOverlay').classList.add('hidden');
+      setRibbonEnabled(true);
+      document.getElementById('windowTitleText').textContent =
+        'WAEC CASS Offline (4351113-BAPTIST ACADEMY, GEMBU, GEMBU - 2019 / 2020 Academic Session)';
+      document.getElementById('statusBarText').innerHTML =
+        `Welcome <strong class="font-semibold">${wizardUser}</strong> :: - For Candidates from 2021/2022 Academic Session`;
+      document.getElementById('statusRightText').textContent = 'Center: 4351113 • Session: 2019/2020 • Offline Storage Active';
+      document.getElementById('stepIndicator').textContent = 'Dashboard Active';
+    }
+
+    // Initialize
+    switchTab('Registration');
+    updateRecordSummary();
+    startSetupWizard(1);
+  </script>
+</body>
+</html>
