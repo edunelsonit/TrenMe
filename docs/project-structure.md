@@ -57,10 +57,10 @@ trenme/
 
 ## Practical migration
 
-1. Keep `backend/server.py` and the static `frontend/` prototype runnable while the first workflow is validated.
-2. Extract its WAEC CASS screens and steps into a versioned module definition, with the simulation kit handling navigation and validation.
-3. Start `apps/web` with the CASS module and offline draft storage; add shared content and UI packages only when a second module needs them.
-4. Introduce the Node.js API for institution accounts and cross-device reporting after the pilot requirements are clear.
-5. Migrate the prototype only after equivalent behavior is available in the new app, then remove the temporary folders.
+1. The React/TypeScript app and Node API now provide the first WAEC CASS practice flow; the static `frontend/` and Python `backend/` remain available as references.
+2. Extract workflow steps, approved guidance, and assessment rules into versioned module content as the second simulation is planned.
+3. Add shared simulation and content packages when another module needs the same behavior; keep browser drafts local while validating the pilot.
+4. Introduce institutional accounts and cross-device reporting after pilot requirements and privacy controls are agreed.
+5. Remove the legacy prototype folders after their reference material and behavior have been carried forward.
 
-This is a target structure, not a description of the current files. The current implementation remains in `backend/` and `frontend/` as documented in the root README.
+This is a target structure. The first React/TypeScript and Node.js implementation has started in `apps/web/` and `apps/api/`; the full package and content boundaries can be introduced as modules are added.

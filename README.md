@@ -129,20 +129,31 @@ TrenMe is being developed by Nelsonict Services Limited.
 
 ## WAEC CASS prototype
 
-A WAEC CASS prototype is available in `frontend/`, backed by the supplied SQLite database at `database/waec_cass/CassOffline32.db`. It demonstrates:
+A React and TypeScript WAEC CASS prototype is available in `apps/web/`, with a small Node.js API in `apps/api/`. It demonstrates:
 
-- The guided student-registration workflow.
-- Required bio-data validation.
-- Subject selection and removal.
-- Local draft saving.
-- Practice completion and confirmation.
+- A guided student-registration workflow with introduction, learner details, subject selection, and review.
+- Required field validation and editable selections.
+- Local draft saving and a practice completion summary.
 - Spoken step instructions through browser text-to-speech.
-- A contextual text and voice-ready AI assistant.
+- A contextual practice assistant with suggested questions.
+- Workspace overview and learner progress views.
+- Responsive layouts and a read-only sample data API.
 
-To preview the prototype:
+The prototype does not write to the supplied SQLite database or connect to WAEC. Use fictional information only; drafts are saved in the browser on the current device.
+
+To run the prototype (Node.js 20 or newer):
 
 ```powershell
-python backend/server.py
+npm install
+npm run dev
 ```
 
-Open `http://localhost:8080`. The prototype is for training only and does not connect to WAEC or store live student records.
+Open `http://localhost:5173`. The Node API runs at `http://localhost:3001` and is proxied by the Vite development server.
+
+To create a production frontend build:
+
+```powershell
+npm run build
+```
+
+The earlier static prototype remains in `frontend/` and its Python server in `backend/` for reference during the transition.
