@@ -125,7 +125,7 @@ TrenMe is being developed by Nelsonict Services Limited.
 
 ## WAEC CASS prototype
 
-A first static web prototype is available in `frontend/`. It demonstrates:
+A WAEC CASS prototype is available in `frontend/`, backed by the supplied SQLite database at `database/waec_cass/CassOffline32.db`. It demonstrates:
 
 - The guided student-registration workflow.
 - Required bio-data validation.
@@ -138,8 +138,7 @@ A first static web prototype is available in `frontend/`. It demonstrates:
 To preview the prototype:
 
 ```powershell
-cd frontend
-python -m http.server 8080
+python backend/server.py
 ```
 
 Open `http://localhost:8080`. The prototype is for training only and does not connect to WAEC or store live student records.

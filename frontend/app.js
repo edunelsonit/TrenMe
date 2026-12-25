@@ -1,7 +1,7 @@
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
-const available = [
+const fallbackSubjects = [
   "204001 - CHRISTIAN RELIGIOUS STUDIES",
   "204002 - GEOGRAPHY",
   "301001 - ENGLISH LANGUAGE",
@@ -11,6 +11,7 @@ const available = [
   "518001 - CHEMISTRY",
   "620002 - ECONOMICS"
 ];
+let available = [...fallbackSubjects];
 
 const selected = [];
 let activeSubjectList = "available";
@@ -56,15 +57,54 @@ function bindSubjectClicks() {
 
 renderSubjects();
 
+async function loadDatabaseState() {
+  try {
+    const response = await fetch("/api/state");
+    if (!response.ok) throw new Error("Database API unavailable");
+    const state = await response.json();
+    if (state.school) {
+      const school = state.school;
+      $(".school-banner strong").textContent = `${school.Location || ""} ${school.SchoolAddress || ""}`.trim();
+      $(".school-banner span").textContent =
+        `${school.SchoolNo} · ${school.Location || "Nigeria"} · ${state.session?.AcademicSession || "Practice session"}`;
+      $("#dashboardUser").textContent = school.UserId || "GEMKROOK";
+      $("#dashboardSession").textContent =
+        `For Candidates from ${state.session?.AcademicSession || "2025 / 2026 Academic Session"}`;
+    }
+    if (state.subjects?.length) {
+      available = state.subjects.map((subject) =>
+        `${subject.SubjectCode} - ${subject.SubjectName}`
+      );
+      renderSubjects();
+    }
+  } catch (error) {
+    showToast("Using offline prototype data");
+  }
+}
+
+loadDatabaseState();
+
 $$(".nav-item").forEach((item) => {
   item.addEventListener("click", () => {
     $$(".nav-item").forEach((nav) => nav.classList.remove("active"));
     item.classList.add("active");
     const view = item.dataset.view;
-    if (view === "practice") showView("#practiceView");
+    if (view === "practice") showView("#dashboardView");
     if (view === "subjects") showView("#subjectsView");
     if (["students", "reports"].includes(view)) {
       $("#placeholderTitle").textContent = item.textContent.trim();
+      showView("#placeholderView");
+    }
+  });
+});
+
+$$("[data-open]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const destination = button.dataset.open;
+    if (destination === "practice") showView("#practiceView");
+    if (destination === "subjects") showView("#subjectsView");
+    if (destination === "reports") {
+      $("#placeholderTitle").textContent = "Reports";
       showView("#placeholderView");
     }
   });
